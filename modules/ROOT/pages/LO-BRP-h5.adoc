@@ -7307,20 +7307,20 @@ Hierin is {tabelaanduiding} een path parameter met de naam van de te bevragen ta
 [.center,width="100%,cols="50%,50%%",options="header",]
 |===
 |Tabel |Tabelaanduiding
-|32 Nationaliteitentabel |Nationaliteiten
-|33 Gemeententabel |Gemeenten
-|34 Landentabel |Landen
-|36 Voorvoegseltabel |Voorvoegsels
-|37 Tabel Reden opnemen/beeïndigen nationaliteit |Redenen_Opnemen_Beeindigen_Nationaliteit
-|38 Tabel Adellijke titel/predicaat |Adellijke_Titels_Predicaten
-|39 Tabel Akteaanduiding |Akteaanduidingen
-|41 Tabel Reden ontbinding/nietigverklaring huwelijk/geregistreerd partnerschap |Redenen_Ontbinding_Nietigverklaring_Huwelijk_Geregistreerd_Partnerschap
-|48 Tabel Nederlands reisdocument |Nederlandse_Reisdocumenten
-|49 Tabel Autoriteit van afgifte Nederlands reisdocument |Autoriteiten_Van_Afgifte_Nederlands_Reisdocument
-|56 Verblijfstiteltabel |Verblijfstitels
-|59 BRP-deelnemerstabel |BRP-deelnemers
-|60 RNI-deelnemerstabel |RNI-deelnemers
-|61 Gezagsverhoudingentabel |Gezagsverhoudingen
+|32 Nationaliteitentabel |nationaliteiten
+|33 Gemeententabel |gemeenten
+|34 Landentabel |landen
+|36 Voorvoegseltabel |voorvoegsels
+|37 Tabel Reden opnemen/beeïndigen nationaliteit |redenen-opnemen-beeindigen-nationaliteit
+|38 Tabel Adellijke titel/predicaat |adellijke-titels-predicaten
+|39 Tabel Akteaanduiding |akteaanduidingen
+|41 Tabel Reden ontbinding/nietigverklaring huwelijk/geregistreerd partnerschap |redenen-ontbinding-nietigverklaring-huwelijk-geregistreerd-partnerschap
+|48 Tabel Nederlands reisdocument |nederlandse-reisdocumenten
+|49 Tabel Autoriteit van afgifte Nederlands reisdocument |autoriteiten-van-afgifte-nederlands-reisdocument
+|56 Verblijfstiteltabel |verblijfstitels
+|59 BRP-deelnemerstabel |brp-deelnemers
+|60 RNI-deelnemerstabel |rni-deelnemers
+|61 Gezagsverhoudingentabel |gezagsverhoudingen
 |===
 
 ===== Input

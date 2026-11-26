@@ -65,6 +65,7 @@ De hieronder genoemde paragrafen zijn gewijzigd ten opzichte van de vorige versi
 ** <<_beschrijving_van_de_brp_berichten_3>> (beschrijving van het <<Null,Null>>-bericht)
 * Tekstuele wijzigingen
 ** <<_beschrijving_van_de_elementen>> (de beschrijving van element <<e1620,16.20>> en <<e1720,17.20>>)
+** <<_beschrijving_19>>
 
 :sectnums:
 
