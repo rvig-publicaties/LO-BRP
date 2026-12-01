@@ -3312,9 +3312,9 @@ M =::: bijhouden PL opgeschort wegens Ministerieel besluit
 O =::: bijhouden PL opgeschort wegens overlijden
 U =::: eenduidige identificatie niet gelukt
 V =::: persoon is verhuisd naar gemeente "code"
-gemeente = 4 posities +
 --
 +
+gemeente = 4 posities +
 A‑nummer = 10 posities
 Inhoud bevat:: de bij het <<Ii01,Ii01>>-bericht opgegeven identificerende gegevens.
 
@@ -3374,9 +3374,9 @@ foutreden = 1 positie
 A =::: PL is aanwezig en niet geblokkeerd
 B =::: PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 V =::: persoon is verhuisd naar gemeente "code"
-gemeente = 4 posities
 --
 +
+gemeente = 4 posities +
 A‑nummer = 10 posities
 Inhoud bevat:: rubriek <<e0110,21.01.10>> A‑nummer uit het <<Iv11,Iv11>>-bericht.
 
