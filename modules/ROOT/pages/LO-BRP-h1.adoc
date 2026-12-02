@@ -114,8 +114,7 @@ De stelselarchitectuur bestaat uit de volgende componenten die aan de berichtend
 * Afnemersystemen. Dit zijn systemen van afnemers die zijn aangesloten op een of meer centrale componenten;
 * Aangewezen BestuursOrganen (ABO's). Dit zijn organisaties die worden aangewezen in artikel 31, Besluit BRP, vanwege een taak in de bijhouding van de gegevens van niet-ingezetenen;
 * IND, de Immigratie- en Naturalisatiedienst. De IND is in het stelsel opgenomen in verband met de aanlevering van verblijfstitelgegevens;
-* Rvdr, de Raad voor de rechtspraak. Bij de Rvdr is het Centraal Gezagsregister
-ondergebracht, van waaruit uitspraken omtrent het gezag worden aangeleverd;
+* Rvdr, de Raad voor de rechtspraak. Bij de Rvdr is het Centraal Gezagsregister ondergebracht, van waaruit uitspraken omtrent het gezag over minderjarigen worden aangeleverd;
 * RvIG, Rijksdienst voor Identiteitsgegevens. RvIG verstuurt berichten in verband met de bijhouding van de landelijke tabellen en in verband met paspoortsignaleringen;
 * BRP-Verstrekkingsvoorziening (BRP-V). Dit is het onderdeel van de centrale voorzieningen, dat de verstrekkingen van BRP-gegevens aan afnemers verzorgt;
 * Berichtendienst. Dit is de centrale voorziening die de uitwisseling van gegevens tussen partijen via een op mailboxen gebaseerde berichtendienst mogelijk maakt;
