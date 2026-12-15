@@ -62,7 +62,7 @@ Aansluitingen op BRP-V vanuit verschillende servers met hetzelfde certificaat zi
 
 Ook voor selectieverstrekkingen die via een bestand (op DVD of via FTPS) geleverd worden, moet met een PKIO-certificaat het resultaat versleuteld worden.
 
-Kijk voor meer informatie over het aanvragen en de werking van deze certificaten op de website www.pkioverheid.nl en/of bij uw Certification Service Provider (CSP). Op de website van RvIG is ook https://www.rvig.nl/veelgestelde-vragen-pkio-certificaat[een FAQ] opgenomen over PKIO-certificaten.
+Kijk voor meer informatie over het aanvragen en de werking van deze certificaten op de website https://www.pkioverheid.nl[www.pkioverheid.nl] en/of bij uw Certification Service Provider (CSP). Op de website van RvIG is ook https://www.rvig.nl/veelgestelde-vragen-pkio-certificaat[een FAQ] opgenomen over PKIO-certificaten.
 
 ==== Sessiebeheer
 

@@ -3584,9 +3584,9 @@ Tabelregelelementen::
 |[[e9414]]94.14 3+|ISO 3166-1 Numerieke code
 ||Numeriek |3 posities |
 |[[e9415]]94.15 3+|ISO 3166-2 code
-||Alfanumeriek |6 posities |
+||Alfanumeriek |4-6 posities |
 |[[e9416]]94.16 3+|ISO 3166 Engelse naam
-||Alfanumeriek |80 posities |
+||Alfanumeriek |1-80 posities |
 |[[r349997]]99.97 3+|Indicatie einddatum fictief
 ||Alfanumeriek |1 positie |
 | 3+|Einddatum is fictief; er is geen officiële bron voor.
