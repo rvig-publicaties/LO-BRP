@@ -976,6 +976,14 @@ Er zijn twee soorten vulberichten: in de situatie dat er gegevens verstrekt word
 
 Aan de hand van bovengenoemde gegevens wordt een bericht samengesteld zoals is beschreven in <<_opbouw_van_de_berichtendienst_berichten>> Opbouw van de berichtendienst berichten.
 
+==== 3.3.10	Meeverstrekking van de groep opschorting
+Bij verstrekking van algemene gegevens aan een afnemer is het van belang om aan te geven of die gegevens afkomstig zijn van een opgeschorte persoonslijst. Om dit te bereiken, wordt rubriek <<e6720,07.67.20>> Omschrijving reden opschorting bijhouding meeverstrekt.
+
+Bij spontane mutaties wordt de inhoud van deze rubriek opgenomen in het element 'status' in de berichtkop van vulberichten <<Ag01,Ag01>>, <<Ag11,Ag11>>, <<Ag21,Ag21>> en <<Ag31,Ag31>>. In <<Gv01,Gv01>>- en <<Gv02,Gv01>>-berichten komt het alleen voor als de mutatie zelf de opschorting van de persoonslijst betreft. In dat geval staat het in de berichtinhoud. Bij selectieverstrekkingen en ad hoc verstrekkingen via de berichtendienst wordt de inhoud van rubriek <<e6720,07.67.20>> opgenomen in het element 'status' in de berichtkop van respectievelijk <<Sv01,Sv01>>- en <<Ha01,Ha01>>-berichten. Zie voor de specificaties van deze berichten paragraaf <<_beschrijving_van_de_brp_berichten_2>>.
+
+Bij ad hoc verstrekkingen via de Ad hoc webservice, de BRP API - Personen en de BRP API  Verblijfplaatshistorie wordt de inhoud van rubriek <<e6720,07.67.20>> opgenomen volgens de specificaties in respectievelijk <<AdHocAdresVraagViaWebservice>>, paragraaf <<_brp_api_personen>> en paragraaf <<_brp_api_verblijfplaatshistorie>>.
+
+
 ==== (Mee)verstrekking van de groepen procedure en onjuist
 
 Bij verstrekking van algemene gegevens aan een afnemer is het van belang om aan te geven of die gegevens in onderzoek zijn of geweest zijn dan wel gecorrigeerd zijn. Om dit te bereiken, wordt de groep <<g83,83>> Procedure of de groep <<g84,84>> Onjuist meeverstrekt. Het is ook mogelijk dat er in een bepaalde situatie alleen proceduregegevens worden opgestuurd. Dit is het geval indien er een onderzoek gestart, gewijzigd of beëindigd wordt zonder dat er andere gegevens in die categorie wijzigen en indien gegevens, welke eigenlijk verstrekt hadden moeten worden, niet voorkomen in een bepaalde categorie maar tegelijkertijd wel in onderzoek zijn.
