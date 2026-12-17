@@ -879,8 +879,7 @@ Als het rechtsfeit wel verandering in de persoonsidentificerende gegevens veroor
 |Formaat: jjjj_nnnnnnnn
 |===
 
-*Status* (1 positie, alfanumeriek):: Hiermee wordt aangegeven wat de status is van de in het bericht verstrekte gegevens. Bij de beschrijving van ieder bericht waarin dit veld voorkomt, is aangegeven wat de mogelijke waarden van Status kunnen zijn. +
-De standaardwaarde van Status is "A".
+*Status* (1 positie, alfanumeriek):: Hiermee wordt aangegeven wat de status is van de persoonslijst waarvan de in het bericht verstrekte gegevens afkomstig zijn. Bij de beschrijving van ieder bericht waarin dit veld voorkomt, is aangegeven wat de mogelijke waarden van Status kunnen zijn. Die mogelijke waarden komen overeen met de mogelijke waarden van rubriek <<e6710,07.67.10>> Datum opschorting bijhouding, met uitzondering van de waarde "F" voor afgevoerde persoonslijsten en met de toevoeging van de waarde "A" voor persoonslijsten van actueel ingeschrevenen.
 
 *Te wijzigen tabel* (2 posities, numeriek, in de BRP Berichten API: teWijzigenTabel):: Het nummer van de uit te breiden of te wijzigen tabel ter identificatie van die tabel.
 
@@ -3279,8 +3278,6 @@ status = 1 positie
 --
 [horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
-E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
-M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
 --
 +
 datum = 8 posities

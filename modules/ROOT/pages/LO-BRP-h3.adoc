@@ -976,13 +976,14 @@ Er zijn twee soorten vulberichten: in de situatie dat er gegevens verstrekt word
 
 Aan de hand van bovengenoemde gegevens wordt een bericht samengesteld zoals is beschreven in <<_opbouw_van_de_berichtendienst_berichten>> Opbouw van de berichtendienst berichten.
 
-==== 3.3.10	Meeverstrekking van de groep opschorting
-Bij verstrekking van algemene gegevens aan een afnemer is het van belang om aan te geven of die gegevens afkomstig zijn van een opgeschorte persoonslijst. Om dit te bereiken, wordt rubriek <<e6720,07.67.20>> Omschrijving reden opschorting bijhouding meeverstrekt.
+==== Meeverstrekking van de groep opschorting
+Bij verstrekking van algemene gegevens aan een afnemer is het van belang om aan te geven of die gegevens afkomstig zijn van een opgeschorte persoonslijst. Om dit te bereiken, wordt groep <<g67,67>> Opschorting meeverstrekt.
 
-Bij spontane mutaties wordt de inhoud van deze rubriek opgenomen in het element 'status' in de berichtkop van vulberichten <<Ag01,Ag01>>, <<Ag11,Ag11>>, <<Ag21,Ag21>> en <<Ag31,Ag31>>. In <<Gv01,Gv01>>- en <<Gv02,Gv01>>-berichten komt het alleen voor als de mutatie zelf de opschorting van de persoonslijst betreft. In dat geval staat het in de berichtinhoud. Bij selectieverstrekkingen en ad hoc verstrekkingen via de berichtendienst wordt de inhoud van rubriek <<e6720,07.67.20>> opgenomen in het element 'status' in de berichtkop van respectievelijk <<Sv01,Sv01>>- en <<Ha01,Ha01>>-berichten. Zie voor de specificaties van deze berichten paragraaf <<_beschrijving_van_de_brp_berichten_2>>.
+Bij spontane mutaties wordt de inhoud van <<e6710,07.67.10>> Datum opschorting bijhouding opgenomen in het element "datum" en de inhoud van <<e6720,07.67.20>> Omschrijving reden opschorting bijhouding in het elementen "status" in de berichtkop van vvulberichten <<Ag01,Ag01>>, <<Ag11,Ag11>>, <<Ag21,Ag21>> en <<Ag31,Ag31>>. In <<Gv01,Gv01>>-berichten komt de inhoud van groep <<g67,67>> alleen voor als de mutatie zelf de opschorting van de persoonslijst betreft. In dat geval staat het in de berichtinhoud. 
 
-Bij ad hoc verstrekkingen via de Ad hoc webservice, de BRP API - Personen en de BRP API  Verblijfplaatshistorie wordt de inhoud van rubriek <<e6720,07.67.20>> opgenomen volgens de specificaties in respectievelijk <<AdHocAdresVraagViaWebservice>>, paragraaf <<_brp_api_personen>> en paragraaf <<_brp_api_verblijfplaatshistorie>>.
+Bij selectieverstrekkingen via de berichtendienst wordt de inhoud van groep <<g67,67>> opgenomen in de elementen "status" en "datum" in de berichtkop van <<Sv01,Sv01>>-berichten. Zie voor de specificaties van deze berichten paragraaf <<_beschrijving_van_de_brp_berichten_2>>. Bij selectieverstrekkingen via CSV-bestanden wordt de inhoud van de rubrieken <<e6710,07.67.10>> en <<e6720,07.67.20>> opgenomen.
 
+Bij ad hoc verstrekkingen via de berichtendienst wordt de inhoud van groep <<g67,67>> opgenomen in de elementen "status" en "datum" in de berichtkop van <<Ha01,Ha01>>-berichten. Zie voor de specificaties van deze berichten paragraaf <<_beschrijving_van_de_brp_berichten_2>>. Bij ad hoc verstrekkingen via de Ad hoc webservice, de BRP API - Personen en de BRP API - Verblijfplaatshistorie wordt de inhoud van rubriek <<e6720,07.67.20>> opgenomen volgens de specificaties in respectievelijk <<AdHocAdresVraagViaWebservice>>, paragraaf <<_brp_api_personen>> en paragraaf <<_brp_api_verblijfplaatshistorie>>.
 
 ==== (Mee)verstrekking van de groepen procedure en onjuist
 

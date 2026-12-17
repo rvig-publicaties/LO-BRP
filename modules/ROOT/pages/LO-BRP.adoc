@@ -4,8 +4,8 @@
 :doctype: book
 :docinfo1:
 :version-label: Versie:
-:revnumber: 2027.Q1
-:revdate: 1 januari 2027
+:revnumber: 2027.Q2
+:revdate: 1 april 2027
 :!chapter-signifier:
 :appendix-caption: Bijlage
 :table-caption: Tabel
@@ -33,7 +33,7 @@
 [discrete]
 == Overzicht wijzigingen
 
-De hieronder genoemde paragrafen zijn gewijzigd ten opzichte van de vorige versie (versie 2026.Q3) van het Logisch Ontwerp BRP. De aanpassingen zijn het gevolg van de hieronder opgesomde wijzigingen, die behoren tot LO 2027.Q1. Deze versie treedt op 1 januari 2027 in werking.
+De hieronder genoemde paragrafen zijn gewijzigd ten opzichte van de vorige versie (versie 2027.Q1) van het Logisch Ontwerp BRP. De aanpassingen zijn het gevolg van de hieronder opgesomde wijzigingen, die behoren tot LO 2027.Q2. Deze versie treedt op 1 april 2027 in werking.
 
 * LO-244 / W214 Uitwisselen gezagsinformatie CGR - gemeenten fase I
 ** <<_stelselarchitectuur>>
