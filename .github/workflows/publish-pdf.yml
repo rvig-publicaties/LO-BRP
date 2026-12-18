@@ -3,11 +3,11 @@ name: Publish PDF
 
 on:
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Release versie (YYYY.Qx, Bijv. 2026.Q4)'
-        required: true
-        type: string
+#    inputs:
+#      version:
+#        description: 'Release versie (YYYY.Qx, Bijv. 2026.Q4)'
+#        required: true
+#        type: string
 
 permissions:
   contents: write
@@ -26,15 +26,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate release version
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          if [[ ! "$VERSION" =~ ^[0-9]{4}\.Q[1-4]$ ]]; then
-            echo "Invalid version: $VERSION"
-            echo "Expected format: YYYY.Q[1-4], e.g. 2026.Q4"
-            exit 1
-          fi
+#      - name: Validate release version
+#        env:
+#          VERSION: ${{ inputs.version }}
+#        run: |
+#          if [[ ! "$VERSION" =~ ^[0-9]{4}\.Q[1-4]$ ]]; then
+#            echo "Invalid version: $VERSION"
+#            echo "Expected format: YYYY.Q[1-4], e.g. 2026.Q4"
+#            exit 1
+#          fi
 
       - name: Login to GitHub Container Registry
         env:
@@ -47,6 +47,13 @@ jobs:
       - name: Pull Docker image
         run: docker pull "$IMAGE"
 
+      - name: Retrieve version
+        id: version 
+        shell: bash
+        run: |
+          version=$(cat modules/ROOT/pages/LO-BRP.adoc |grep revnumber | awk -F' ' '{print $2}')
+          echo "version=$version" >> "$GITHUB_ENV"
+
       - name: Generate PDF
         run: |
           docker run --rm \
@@ -55,18 +62,22 @@ jobs:
             "$IMAGE" \
             adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc "LO"
 
+      - name: Rename PDF file
+        run: |
+          mv modules/ROOT/pages/LO-BRP.pdf modules/ROOT/pages/LO-BRP-${{ env.version }}.pdf
+
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v7
         with:
-          name: LO-BRP
-          path: modules/ROOT/pages/LO-BRP.pdf
+          name: LO-BRP-${{ env.version }}
+          path: modules/ROOT/pages/LO-BRP-${{ env.version }}.pdf
           archive: false
           if-no-files-found: error
 
       - name: Create or replace release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ env.version }}
         run: |
           TAGS=$(gh api \
             "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$VERSION" \
@@ -78,14 +89,14 @@ jobs:
           fi
 
           gh release create "$VERSION" \
-            modules/ROOT/pages/LO-BRP.pdf \
+            modules/ROOT/pages/LO-BRP-$VERSION.pdf \
             --target "$GITHUB_SHA" \
             --title "LO-BRP $VERSION" \
             --generate-notes
 
       - name: Create download summary
         env:
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ env.version }}
         run: |
           BASE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
 

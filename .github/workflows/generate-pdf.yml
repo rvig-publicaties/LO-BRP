@@ -52,6 +52,13 @@ jobs:
             "$IMAGE" \
             bash -c 'pwd; ls -la; ls -la modules/ROOT/pages'
 
+      - name: Retrieve version
+        id: version 
+        shell: bash
+        run: |
+          version=$(cat modules/ROOT/pages/LO-BRP.adoc |grep revnumber | awk -F' ' '{print $2}')
+          echo "version=$version" >> "$GITHUB_ENV"
+
       - name: Generate PDF
         run: |
           docker run --rm \
@@ -60,12 +67,16 @@ jobs:
             "$IMAGE" \
             adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc "LO"
 
+      - name: Rename PDF file
+        run: |
+          mv modules/ROOT/pages/LO-BRP.pdf modules/ROOT/pages/LO-BRP-${{ env.version }}.pdf
+
       - name: Publish PDF
         id: publish
         uses: actions/upload-artifact@v7
         with:
-          name: LO-BRP
-          path: modules/ROOT/pages/LO-BRP.pdf
+          name: LO-BRP-${{ env.version }}
+          path: modules/ROOT/pages/LO-BRP-${{ env.version }}.pdf
           archive: false
           if-no-files-found: error
 
