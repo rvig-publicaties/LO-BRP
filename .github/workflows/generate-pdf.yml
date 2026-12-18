@@ -58,7 +58,7 @@ jobs:
             -v "$GITHUB_WORKSPACE:/documents" \
             -w /documents \
             "$IMAGE" \
-            adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc LO
+            adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc "LO"
 
       - name: Publish PDF
         id: publish
