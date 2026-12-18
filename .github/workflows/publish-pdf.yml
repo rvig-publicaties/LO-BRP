@@ -1,0 +1,98 @@
+
+name: Publish PDF
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release versie (YYYY.Qx, Bijv. 2026.Q4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  packages: read
+
+env:
+  IMAGE: ghcr.io/maartenwoldring/rvigadoc:2026-11-09
+
+jobs:
+  generate-pdf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout documents
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Validate release version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]{4}\.Q[1-4]$ ]]; then
+            echo "Invalid version: $VERSION"
+            echo "Expected format: YYYY.Q[1-4], e.g. 2026.Q4"
+            exit 1
+          fi
+
+      - name: Login to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" \
+            --password-stdin
+
+      - name: Pull Docker image
+        run: docker pull "$IMAGE"
+
+      - name: Generate PDF
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/documents" \
+            -w /documents \
+            "$IMAGE" \
+            adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: LO-BRP
+          path: modules/ROOT/pages/LO-BRP.pdf
+          if-no-files-found: error
+
+      - name: Create or replace release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          TAGS=$(gh api \
+            "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$VERSION" \
+            --jq '.[].ref')
+
+          if grep -Fxq "refs/tags/$VERSION" <<< "$TAGS"; then
+            echo "Replacing existing release $VERSION"
+            gh release delete "$VERSION" --cleanup-tag --yes
+          fi
+
+          gh release create "$VERSION" \
+            modules/ROOT/pages/LO-BRP.pdf \
+            --target "$GITHUB_SHA" \
+            --title "LO-BRP $VERSION" \
+            --generate-notes
+
+      - name: Create download summary
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          BASE="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+
+          echo "## LO-BRP documentatie" >> "$GITHUB_STEP_SUMMARY"
+          echo "✅ Release $VERSION successfully published" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "[📥 Download PDF]($BASE/releases/download/$VERSION/LO-BRP.pdf)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "[📦 View release]($BASE/releases/tag/$VERSION)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "[📚 View all releases]($BASE/releases)" >> "$GITHUB_STEP_SUMMARY"
