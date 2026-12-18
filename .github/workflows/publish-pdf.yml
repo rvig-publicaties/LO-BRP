@@ -56,10 +56,11 @@ jobs:
             adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc "LO"
 
       - name: Upload PDF artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: LO-BRP
           path: modules/ROOT/pages/LO-BRP.pdf
+          archive: false
           if-no-files-found: error
 
       - name: Create or replace release
