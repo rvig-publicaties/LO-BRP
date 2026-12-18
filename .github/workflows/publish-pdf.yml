@@ -53,7 +53,7 @@ jobs:
             -v "$GITHUB_WORKSPACE:/documents" \
             -w /documents \
             "$IMAGE" \
-            adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc
+            adoc2pdf.sh modules/ROOT/pages/LO-BRP.adoc "LO"
 
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v6
