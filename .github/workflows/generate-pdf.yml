@@ -62,10 +62,11 @@ jobs:
 
       - name: Publish PDF
         id: publish
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: LO-BRP
           path: modules/ROOT/pages/LO-BRP.pdf
+          archive: false
           if-no-files-found: error
 
       - name: Create download summary
