@@ -9,7 +9,7 @@ permissions:
   packages: read
 
 env:
-  IMAGE: ghcr.io/maartenwoldring/rvigadoc:2026-11-09
+  IMAGE: ghcr.io/rvig-publicaties/rvigadoc:2026-11-09
 
 jobs:
   generate-pdf:
