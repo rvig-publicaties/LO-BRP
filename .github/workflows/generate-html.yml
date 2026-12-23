@@ -3,9 +3,6 @@ name: Generate HTML
 
 on:
   workflow_dispatch:
-    inputs:
-      branch:
-        description: 'Branch to checkout'
 
 permissions:
   contents: read
@@ -22,7 +19,6 @@ jobs:
       - name: Checkout documents
         uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.branch }}
           persist-credentials: false
 
       - name: Inspect workspace
