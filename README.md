@@ -12,6 +12,8 @@ Het Logisch Ontwerp van de Basisregistratie Personen (LO-BRP).
 - [✏️ Bewerk documentatie in VS Code](https://github.dev/rvig-publicaties/LO-BRP)
 - [📄 Genereer een concept-PDF](../../actions/workflows/generate-pdf.yml)
 - [🚀 Publiceer een nieuwe kwartaalversie](../../actions/workflows/publish-pdf.yml)
+- [ Maak nieuwe branch aan](../../actions/workflows/create-branch.yml)
+- [ Merge branch naar main](../../actions/workflows/merge-branch.yml)
 
 ## Build status
 
