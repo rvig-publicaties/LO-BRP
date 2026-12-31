@@ -33,4 +33,6 @@ jobs:
         run: |
           git config user.name "${{ github.actor }}"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b ${{ inputs.version }} ${{ github.ref_name }}
+          echo "Creating branch: ${{ inputs.version }} from branch ${{ github.ref_name }}"
+
+#          git checkout -b ${{ inputs.version }} ${{ github.ref_name }}
