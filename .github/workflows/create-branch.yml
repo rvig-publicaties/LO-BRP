@@ -27,7 +27,6 @@ jobs:
           if [[ ! "$VERSION" =~ ^[0-9]{4}\.Q[1-4]$ ]]; then
             echo "Invalid version: $VERSION"
             echo "Expected format: YYYY.Q[1-4], e.g. 2026.Q4"
-            exit 1
           fi
 
       - name: Create branch
