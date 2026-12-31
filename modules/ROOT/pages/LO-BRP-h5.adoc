@@ -8,7 +8,7 @@
 
 De BRP is opgezet als een decentrale persoonsregistratie, waarbij de persoonsgegevens ook fysiek op verschillende plaatsen opgeslagen worden. Dit heeft tot gevolg dat er gegevensuitwisseling plaats moet kunnen vinden. Deze uitwisseling gebeurt door middel van berichten, die via de berichtendienst, webservices of API's worden verzonden. De gegevensuitwisseling heeft twee functies.
 
-In de eerste plaats is dat de gegevensuitwisseling die dient om de BRP, inclusief de RNI consistent te houden. Zo dienen bij een intergemeentelijke verhuizing de persoonsgegevens met de burger mee te verhuizen. Bij een emigratie of het van kracht worden van een Ministerieel besluit dienen de persoonsgegevens van de gemeente naar de RNI te verhuizen. En bij een immigratie of het vervallen van een Ministerieel besluit dienen de persoonsgegevens, ingeval het een RNI-ingeschrevene betreft, van de RNI naar de gemeente te verhuizen. Onder het consistent houden van de gegevens vallen ook de berichten van en naar BRP-V, de BvBSN ter voorkoming van dubbele inschrijvingen, het Ministerie van Justitie vanwege het opnemen van de verblijfstitel en de berichten die nodig zijn om de landelijke tabellen consistent te houden.
+In de eerste plaats is dat de gegevensuitwisseling die dient om de BRP, inclusief de RNI consistent te houden. Zo dienen bij een intergemeentelijke verhuizing de persoonsgegevens met de burger mee te verhuizen. Bij een emigratie of het van kracht worden van een Ministerieel besluit dienen de persoonsgegevens van de gemeente naar de RNI te verhuizen. En bij een immigratie of het vervallen van een Ministerieel besluit dienen de persoonsgegevens, ingeval het een RNI-ingeschrevene betreft, van de RNI naar de gemeente te verhuizen. Onder het consistent houden van de gegevens vallen ook de berichten van en naar BRP-V, de BvBSN ter voorkoming van dubbele inschrijvingen, het Ministerie van Justitie vanwege het opnemen van de verblijfstitel, de Raad voor de rechtspraak vanwege het opnemen van gegevens omtrent het gezag over minderjarigen en de berichten die nodig zijn om de landelijke tabellen consistent te houden.
 
 Daarnaast vormt de BRP een basisregistratie, hetgeen betekent dat de overheid en andere organisaties in de contacten met de burgers gebruik maken van de in de basisregistratie opgeslagen gegevens. Dit maakt gegevensverstrekking aan die overheidsinstanties en die andere organisaties noodzakelijk.
 
@@ -20,6 +20,7 @@ De BRP-berichten zijn ingedeeld in de volgende groepen:
 * gemeenten onderling;
 * een gemeente en de RNI;
 * de IND en een gemeente of de RNI;
+* de Raad voor de rechtspraak en een gemeente;
 * een gemeente of de RNI en BRP-V.
 . De berichten ten behoeve van de gegevensverstrekkingen. Deze berichten worden uitgewisseld tussen BRP-V en een afnemer. Een afnemer kan ook weer een gemeente of de RNI zijn.
 . Overige berichten, die dan weer zijn onder te verdelen in:
@@ -77,6 +78,10 @@ De BRP-berichten zijn ingedeeld in de volgende groepen:
 * Berichten in verband met verblijfstitel:
 ** <<Og11,Og11>>: Opnemen gegevens verblijfstitel
 ** <<Of11,Of11>>: Fout: opnemen/wijzigen verblijfstitel niet mogelijk
+
+* Berichten in verband met gezag:
+** <<Og21,Og21>>: Opnemen/wijzigen gegevens omtrent gezag
+** <<Of21,Of21>>: Fout: opnemen/wijzigen omtrent gezag niet mogelijk
 
 ====== Berichten ten behoeve van het synchroniseren van de persoonsgegevens met BRP-V
 
@@ -178,6 +183,13 @@ Endpoint in het kader van het Experimentbesluit dataminimalisatie BRP, alleen te
 Endpoint in het kader van het Experimentbesluit dataminimalisatie BRP, alleen te gebruiken door deelnemers aan het experiment: raadpleeg een reisdocument door een reisdocumentnummer op te geven, of zoek reisdocumenten van een persoon door het burgerservicenummer op te geven.
 *** <<_brp_api_verblijfplaatshistorie,/verblijfplaatshistorie>> +
 Endpoint in het kader van het experimentbesluit dataminimalisatie BRP, alleen te gebruiken door deelnemers aan het experiment: zoek de verblijfplaatshistorie van een persoon op de opgegeven peildatum of binnen de opgegeven periode.
+*** <<_brp_api_gebeurtenissen,/abonnees>> (gebeurtenissen) +
+Endpoints in het kader van het experimentbesluit dataminimalisatie BRP, alleen te gebruiken door gemeenten die deelnemen aan het experiment. Zij kunnen met deze endpoints: +
+**** abonneees registreren, raadplegen en verwijderen
+**** voor deze abonnees groepen toevoegen, raadplegen en verwijderen
+**** gebeurtenistypen aan een groep toevoegen, ze raadplegen en verwijderen
+**** abonnementen nemen op een groep gebeurtenistypen op een bepaalde persoonslijst en die abonnementen raadplegen
+**** gebeurtenissen opvragen
 * API's in verband met het opvragen van het protocolleringsoverzicht door MijnOverheid:
 ** BRP Protocolleringsoverzicht API
 *** <<_brp_protocolleringsoverzicht_api,/protocolleringsoverzicht>> +
@@ -239,7 +251,7 @@ Omdat binnen de BRP steeds meer uitwisseling via webservices en API's plaatsvind
 |===
 | |0 |1 |2 |3 |4 |5 |6 |7 |8 |9 |A |B |C |D |E |F
 |0 | | |SP |0 |@ |P | |p | | | |° | | |Ω |ĸ
-|1 | | |! |1 |A |Q |a |q | | |¡ |± |++'++ | |Æ |æ
+|1 | | |! |1 |A |Q |a |q | | |¡ |± |' | |Æ |æ
 |2 | | |" |2 |B |R |b |r | | |¢ |2 |´ | |Đ |đ
 |3 | | | |3 |C |S |c |s | | |£ |3 |ˆ | |ª |ð
 |4 | | | |4 |D |T |d |t | | |$ |× |˜ | |Ħ |ħ
@@ -248,12 +260,12 @@ Omdat binnen de BRP steeds meer uitwisseling via webservices en API's plaatsvind
 |7 | | |' |7 |G |W |g |w | | |§ |· |˙ | |Ŀ |ŀ
 |8 | | |( |8 |H |X |h |x | | |¤ |÷ |¨ | |Ł |ł
 |9 | | |) |9 |I |Y |i |y | | | | | | |Ø |ø
-|A | | |++*++ |: |J |Z |j |z | | | | |˚ | |Œ |œ
-|B | | |{plus} |; |K |++[++ |k | | | |« |» |¸ | |º |ß
-|C | | |, |++<++ |L | |l |{vbar} | | | |¼ |~-~ | |Þ |þ
-|D | | |- |= |M |++]++ |m | | | | |½ |˝ | |Ŧ |ŧ
-|E | | |. |++>++ |N | |n | | | | |¾ |˛ | |Ŋ |ŋ
-|F | | |/ |? |O |++_++ |o | | | | |¿ |ˇ | |ŉ |
+|A | | |* |: |J |Z |j |z | | | | |˚ | |Œ |œ
+|B | | |+ |; |K |[ |k | | | |« |» |¸ | |º |ß
+|C | | |, |< |L | |l |{vbar} | | | |¼ |~-~ | |Þ |þ
+|D | | |- |= |M |] |m | | | | |½ |˝ | |Ŧ |ŧ
+|E | | |. |> |N | |n | | | | |¾ |˛ | |Ŋ |ŋ
+|F | | |/ |? |O |_ |o | | | | |¿ |ˇ | |ŉ |
 |===
 
 ===== Overzicht van de te gebruiken Teletex-tekens
@@ -267,13 +279,13 @@ In deze paragraaf zijn alle tekens uit de Teletex-tekenset opgesomd die als teke
 |20 |20 |SP |Space |39 |39 |9 |Digit 9
 |21 |21 |! |Exclamation mark |3A |3A |: |Colon
 |22 |22 |" |Quotation mark |3B |3B |; |Semicolon
-|25 |25 |% |Procent sign |3C |3C |++<++ |Less-than sign
+|25 |25 |% |Procent sign |3C |3C |< |Less-than sign
 |26 |26 |& |Ampersand |3D |3D |= |Equals sign
-|27 |27 |' |Apostrophe |3E |3E |++>++ |Greater-than sign
+|27 |27 |' |Apostrophe |3E |3E |> |Greater-than sign
 |28 |28 |( |Left parenthesis |3F |3F |? |Question mark
 |29 |29 |) |Right parenthesis |40 |40 |@ |Commercial at
-|2A |2A |++*++ |Asterisk |41 |41 |A |Capital A
-|2B |2B |{plus} |Plus sign |42 |42 |B |Capital B
+|2A |2A |* |Asterisk |41 |41 |A |Capital A
+|2B |2B |+ |Plus sign |42 |42 |B |Capital B
 |2C |2C |, |Comma |43 |43 |C |Capital C
 |2D |2D |- |Hyphen or minus sign |44 |44 |D |Capital D
 |2E |2E |. |Full stop, period |45 |45 |E |Capital E
@@ -298,9 +310,9 @@ In deze paragraaf zijn alle tekens uit de Teletex-tekenset opgesomd die als teke
 |58 |58 |X |Capital X |70 |70 |p |Small p
 |59 |59 |Y |Capital Y |71 |71 |q |Small q
 |5A |5A |Z |Capital Z |72 |72 |r |Small r
-|5B |5B |++[++ |Left square bracket |73 |73 |s |Small s
-|5D |5D |++]++ |Right square bracket |74 |74 |t |Small t
-|5F |5F |++_++ |Low line |75 |75 |u |Small u
+|5B |5B |[ |Left square bracket |73 |73 |s |Small s
+|5D |5D |] |Right square bracket |74 |74 |t |Small t
+|5F |5F |_ |Low line |75 |75 |u |Small u
 |61 |61 |a |Small a |76 |76 |v |Small v
 |62 |62 |b |Small b |77 |77 |w |Small w
 |63 |63 |c |Small c |78 |78 |x |Small x
@@ -471,7 +483,7 @@ De in deze paragraaf beschreven wijze van persoonsidentificatie geldt voor de vo
 * <<Ji01,Ji01>> Initiatie verhuizing PL van RNI naar gemeente
 * <<Xq01,Xq01>> Ad hoc adresvraag
 
-Voor het <<Xq01,Xq01>>-bericht geldt slechts hetgeen hierna is vermeld over '_Ingang op actuele gegevens_' en '_Ingang op historische gegevens_'.
+Voor het <<Ii01,Ii01>>- en het <<Ji01,Ji01>>-bericht geldt slechts hetgeen hierna is vermeld over '_Ingang op actuele gegevens_' en '_Ingang op verwijsgegevens_'. Voor het <<Xq01,Xq01>>-bericht geldt slechts hetgeen hierna is vermeld over '_Ingang op actuele gegevens_' en '_Ingang op historische gegevens_'.
 
 ====== Ingang op actuele gegevens
 
@@ -483,6 +495,11 @@ Bij een persoonsidentificatie met als ingang actuele gegevens moet minimaal éé
 * <<e1160,08.11.60>> Postcode
 
 Deze rubrieken kunnen worden aangevuld met alle gegevens die op de PL voorkomen, behalve met element <<e8410,84.10>>, Indicatie onjuist.
+
+Voor het <<Ii01,Ii01>>- en het <<Ji01,Ji01>>-bericht geldt dat bij een persoonsidentificatie uitsluitend gebruik mag worden gemaakt van:
+
+* <<e0110,01.01.10>> A‑nummer
+* <<e0120,01.01.20>> Burgerservicenummer
 
 ====== Ingang op historische gegevens
 
@@ -498,9 +515,7 @@ Deze rubrieken kunnen worden aangevuld met alle gegevens die op de PL voorkomen,
 
 Identificatie op verwijsgegevens kan alleen bij vervolginschrijvingen (<<Ii01,Ii01>> en <<Ji01,Ji01>>) en vindt op de volgende manier plaats:
 
-Indien wordt geïdentificeerd op de wijze zoals is beschreven bij de persoonsidentificatie bij de ingang op actuele gegevens (zie hierboven) en in het PL-bestand voldoet geen persoon aan de opgegeven identificatie, dan wordt het zoekproces automatisch voortgezet op de verwijsgegevens. Dit is echter alleen mogelijk indien tenminste het A‑nummer, het burgerservicenummer of de geslachtsnaam van de ingeschrevene is opgenomen binnen de identificerende gegevens.
-
-Bij dit zoeken in de verwijsgegevens worden alleen de identificerende gegevens uit de groepen <<g01,01>>, <<g02,02>> en <<g03,03>> van categorie <<c01-51,01>> (respectievelijk <<c01-51,51>>) betrokken in het zoekproces. De overige verstrekte identificerende gegevens blijven buiten beschouwing. Bij een identificatie met actuele gegevens als ingang, wordt de identificatie voortgezet in de actuele verwijsgegevens. Bij een identificatie met historische gegevens als ingang, wordt de identificatie voortgezet in de historische verwijsgegevens.
+Indien wordt geïdentificeerd op de wijze zoals is beschreven bij de persoonsidentificatie bij de ingang op actuele gegevens (zie hierboven) en in het PL-bestand voldoet geen persoon aan de opgegeven identificatie, dan wordt het zoekproces automatisch voortgezet op de verwijsgegevens. 
 
 Indien in de verwijsgegevens een persoon uniek wordt geïdentificeerd, wordt er altijd een foutbericht verzonden met foutreden "V". In de kop van dat foutbericht wordt in dat geval altijd het A‑nummer van de geselecteerde en de volgende gemeente van inschrijving ofwel, zo dat het geval is, de RNI opgenomen. Deze beide rubrieken (rubriek <<e0110,21.01.10>> en <<e0910,21.09.10>>) moeten worden overgenomen uit de actuele categorie Verwijzing.
 
@@ -533,11 +548,11 @@ Naast deze methode van exacte matching, voorziet de ad hoc (adres)vraag via de A
 . *_Zoeken op een gedeelte van de rubriekwaarde_*
 +
 _Alleen voor de actuele Voornamen (<<e0210,01.02.10>>) en actuele Geslachtsnaam (<<e0240,01.02.40>>) geldt:_ +
-Het sterretje "++*++" (wildcard voor 0 of meer karakters) mag op elke mogelijke positie in de zoekwaarde voorkomen, mits de zoekwaarde daarnaast ten minste één ander alfanumeriek karakter bevat. De zoekwaarde mag ook meerdere sterretjes bevatten, maar alleen als die niet direct naast elkaar staan, worden ze beschouwd als twee wildcards; sterretjes direct naast elkaar tellen als één. +
+Het sterretje "*" (wildcard voor 0 of meer karakters) mag op elke mogelijke positie in de zoekwaarde voorkomen, mits de zoekwaarde daarnaast ten minste één ander alfanumeriek karakter bevat. De zoekwaarde mag ook meerdere sterretjes bevatten, maar alleen als die niet direct naast elkaar staan, worden ze beschouwd als twee wildcards; sterretjes direct naast elkaar tellen als één. +
 Met dit gebruik van het sterretje kan ook gezocht worden op voorletters in de actuele rubriek Voornamen (<<e0210,01.02.10>>).
 +
 _Voor datums geldt:_ +
-Met het sterretje "++*++" kan gezocht worden naar een deels bekende datum:
+Met het sterretje "*" kan gezocht worden naar een deels bekende datum:
 +
 --
 * Met onbekende maand en dag (maar bekend jaar). De wildcard staat aan het eind van de zoekstring en moet voorafgegaan worden door 4 karakters die het jaartal uitdrukken.
@@ -545,7 +560,7 @@ Met het sterretje "++*++" kan gezocht worden naar een deels bekende datum:
 --
 +
 _Voor alle overige rubrieken geldt:_ +
-De zoekwaarde eindigt met een sterretje "++*++" (wildcard voor 0 of meer karakters). Alleen de tekens tot aan de wildcard doen mee in het zoekproces. Het sterretje functioneert alleen als wildcard indien het aan het eind van de zoekwaarde staat en niet op eerste positie (dus het sterretje moet voorafgegaan worden door minimaal één ander teken). In alle andere gevallen functioneert het sterretje als een normaal teken.
+De zoekwaarde eindigt met een sterretje "*" (wildcard voor 0 of meer karakters). Alleen de tekens tot aan de wildcard doen mee in het zoekproces. Het sterretje functioneert alleen als wildcard indien het aan het eind van de zoekwaarde staat en niet op eerste positie (dus het sterretje moet voorafgegaan worden door minimaal één ander teken). In alle andere gevallen functioneert het sterretje als een normaal teken.
 +
 . *_Zoeken zonder onderscheid tussen hoofdletters en kleine letters (case insenstive)_*
 +
@@ -555,7 +570,7 @@ De zoekwaarde bevat geen hoofdletters. In dat geval zal er onafhankelijk van hoo
 +
 De zoekwaarde bevat geen diakritische tekens. In dat geval wordt er onafhankelijk van diakritische tekens gezocht. Indien er in een zoekwaarde diakritische tekens worden gebruikt, dan wordt precies die waarde gezocht.
 
-[.underline]#Let op#: Een backslash "++\++" schakelt het slim zoeken uit: een zoekwaarde startend met een backslash wordt gezien als een letterlijke zoekwaarde.
+[.underline]#Let op#: Een backslash "\" schakelt het slim zoeken uit: een zoekwaarde startend met een backslash wordt gezien als een letterlijke zoekwaarde.
 
 Hierna volgt een voorbeeld om een en ander te verduidelijken. De volgende gegevenssets komen (in willekeurige volgorde) voor in BRP-V.
 
@@ -599,25 +614,25 @@ Wanneer deze verzameling wordt doorzocht met de hierna vermelde sets identificer
 [.center,width="80%" ,cols="20%,20%,60%",options="header",]
 |===
 |Geslachtsnaam |Voornamen |Zoekresultaat
-|Janse |He++*++ |Gegevensset 1 t/m 5
-|Janse++*++ |He++*++ |Gegevensset 1 t/m 10
-|Jan++*++ |Hendrik |Gegevensset 2, 5, 7, 10, 12, 15, 17, 20
-|jans++*++ |he++*++ |Gegevensset 1 t/m 20
-|jans++*++ |Hè++*++ |Gegevensset 1, 5, 6, 10, 11, 15, 16, 20
-|Jan++*++ |Hendrik-jan |Gegevensset 4, 9, 14, 19
-|Jan++*++ |hendrik-jan |Gegevensset 3, 4, 8, 9, 13, 14, 18, 19
-|Jan++*++ |++\++hendrik-jan |Geen gegevensset gevonden
-|J++*++nsen |Hendrik |Gegevensset 7, 10, 22 t/m 24
-|++*++Jansen |Hendrik |Gegevensset 7, 10, 21
-|++*++ Jansen |Hendrik |Gegevensset 21
-|Jensen |H++*++ |Gegevensset 24 t/m 28
-|Jensen |H++*++ J++*++ |Gegevensset 25 t/m 27
-|Jensen |H++*++J++*++ |Gegevensset 25 t/m 28
-|Jensen |++*++ J++*++ |Gegevensset 25 t/m 27
-|Jensen |++*++ J++*++ P++*++ |Gegevensset 26, 27
-|Jensen |H++*++ ++*++ |Gegevensset 25 t/m 28
-|Jensen |h++*++ k++*++ |Gegevensset 27, 28
-|Jensen |H++*++ k++*++ |Geen gegevensset gevonden
+|Janse |He* |Gegevensset 1 t/m 5
+|Janse* |He* |Gegevensset 1 t/m 10
+|Jan* |Hendrik |Gegevensset 2, 5, 7, 10, 12, 15, 17, 20
+|jans* |he* |Gegevensset 1 t/m 20
+|jans* |Hè* |Gegevensset 1, 5, 6, 10, 11, 15, 16, 20
+|Jan* |Hendrik-jan |Gegevensset 4, 9, 14, 19
+|Jan* |hendrik-jan |Gegevensset 3, 4, 8, 9, 13, 14, 18, 19
+|Jan* |\hendrik-jan |Geen gegevensset gevonden
+|J*nsen |Hendrik |Gegevensset 7, 10, 22 t/m 24
+|*Jansen |Hendrik |Gegevensset 7, 10, 21
+|* Jansen |Hendrik |Gegevensset 21
+|Jensen |H* |Gegevensset 24 t/m 28
+|Jensen |H* J* |Gegevensset 25 t/m 27
+|Jensen |H*J* |Gegevensset 25 t/m 28
+|Jensen |* J* |Gegevensset 25 t/m 27
+|Jensen |* J* P* |Gegevensset 26, 27
+|Jensen |H* * |Gegevensset 25 t/m 28
+|Jensen |h* k* |Gegevensset 27, 28
+|Jensen |H* k* |Geen gegevensset gevonden
 |===
 
 ==== Berichtenafhandelingssysteem
@@ -715,26 +730,30 @@ De cyclus mag vier werkdagen na het versturen c.q. het ontvangen van het laatste
 
 Naast afnemersindicaties voor gemeenten en afnemers wordt een aantal bijzondere afnemersindicaties gebruikt in het BRP-stelsel om bijzondere instanties te identificeren. Deze afnemersindicaties staan hieronder opgesomd, met tussen haakjes de berichten die daarbij betrokken zijn:
 
-* 199901 ++[++Registratie Niet-Ingezetenen++]++ +
+* 199901 [Registratie Niet-Ingezetenen] +
 Mailbox RNI; uitwisseling i.h.k.v. emigraties, (her)vestiging en overlijden van niet-ingezetenen (<<Ji01,Ji01>>, <<Jb01,Jb01>>, <<Jv01,Jv01>>, <<Jf01,Jf01>>, <<Jf21,Jf21>>, <<Jf31,Jf31>>, <<Rb01,Rb01>>, <<Rv01,Rv01>>, <<Rf01,Rf01>>, <<Rf31,Rf31>>, <<Tb01,Tb01>> en <<Tf21,Tf21>>); +
 Ook gebruik als 'gemeente'-mailbox voor verwijsgegevens (<<Iv11,Iv11>>, <<Iv21,Iv21>>, <<If41,If41>>) en wijzigen A-nummer (<<Wa01,Wa01>>, <<Wf01,Wf01>>).
-* 300002 ++[++PIVA-BRP Koppeling++]++ +
+* 300002 [PIVA-BRP Koppeling] +
 Mailbox PBK-module; uitwisseling in het kader van (her)vestiging van PIVA-ingezetenen in de BRP en vice versa (<<Vb01,Vb01>>).
-* 300020 ++[++BRP-V - gemeenten, groep 1++]++ +
-300021 ++[++BRP-V - gemeenten, groep 2++]++ +
-300022 ++[++BRP-V - gemeenten, groep 3++]++ +
-300023 ++[++BRP-V - gemeenten, groep 4++]++ +
-300025 ++[++BRP-V - afnemers, groep 1++]++ +
-300026 ++[++BRP-V - afnemers, groep 2++]++ +
-300027 ++[++BRP-V - RNI++]++) +
+* 300020 [BRP-V - gemeenten, groep 1] +
+300021 [BRP-V - gemeenten, groep 2] +
+300022 [BRP-V - gemeenten, groep 3] +
+300023 [BRP-V - gemeenten, groep 4] +
+300025 [BRP-V - afnemers, groep 1] +
+300026 [BRP-V - afnemers, groep 2] +
+300027 [BRP-V - RNI]) +
 Mailboxen BRP-V; uitwisseling van synchronisatieberichten (<<Lg01,Lg01>>, <<Lq01,Lq01>>, <<La01,La01>>, <<Lf01,Lf01>>).
-* 300028 ++[++BRP-V - Daft (Data Analyzing Fingerprint Tool)++]++ +
+* 300028 [BRP-V - Daft (Data Analyzing Fingerprint Tool)] +
 Mailbox Synchroniciteit-Daft; uitwisseling van synchroniciteitsselecties (<<Lg01,Lg01>>).
+* 300061 [Raad voor de rechtspraak] +
+Mailbox Rvdr; levering van gegevens over het gezag over minderjarigen (<<Og21,Of21>>, <<Of21,Of21>>).
+* 300062 [Routeringsvoorziening] +
+Mailbox Routeringsvoorziening; uitwisseling van gegevens over het gezag over minderjarigen (<<Og21,Og21>>, <<Of21,Of21>>).  
 * 450201 Min van BZK/Logius/Inzage gegevens Basisregistratie Personen via MijnOverheid. +
 Ad hoc webservice en VraagAI
-* 700302 ++[++Immigratie- en Naturalisatiedienst++]++ +
+* 700302 [Immigratie- en Naturalisatiedienst] +
 Mailbox IND; levering van gegevens over het verblijfrecht (<<Og11,Og11>>, <<Of11,Of11>>).
-* 999904 ++[++Rijksdienst voor Identiteitsgegevens++]++ +
+* 999904 [Rijksdienst voor Identiteitsgegevens] +
 Mailbox Paspoortregister; versturen van paspoortsignaleringen naar gemeenten (<<Vb01,Vb01>>); +
 Mailbox Tabelberichten; uitwisseling van tabelberichten (<<Dt01,Dt01>>, <<Dw01,Dw01>>, <<Ct01,Ct01>>, <<Cw01,Cw01>>, <<Cb01,Cb01>>). De Tabelberichten <<Dt01,Dt01>>, <<Dw01,Dw01>> kunnen worden doorgestuurd via de webservice StuurGBAbericht.
 
@@ -760,7 +779,7 @@ De kop bestaat minimaal uit de volgende velden:
 De standaardwaarde is 00000000.
 *Berichtnummer* (4 posities, alfanumeriek, in de BRP Berichten API: berichtType):: Het nummer van het bericht
 
-De kop bestaat dus minimaal uit 12 (= 8{plus}4) posities. De velden worden achter elkaar opgenomen.
+De kop bestaat dus minimaal uit 12 (= 8+4) posities. De velden worden achter elkaar opgenomen.
 
 Naast de twee bovengenoemde velden kunnen één of meer van de hierna opgesomde velden voorkomen in de kop van een bericht. Deze velden worden achter de bovengenoemde elementen geplaatst, in de volgorde zoals ze ook in de opsomming bij het betreffende bericht zijn opgenomen. Mogelijke overige velden zijn:
 
@@ -770,6 +789,29 @@ Bevat de inhoud van het bericht gegevens van een PL, dan wordt hier de inhoud va
 
 *Aantal* (3 posities, numeriek, niet van toepassing op berichten via de BRP Berichten API):: In de berichten van de toevallige gebeurtenis (<<Tb02,Tb02>> en <<Tf21,Tf21>>) bevat dit veld het aantal identificerende rubrieken. +
 In Hf01-, Hq01-, Xf01- en Xq01-berichten bevat dit veld het aantal gevraagde rubrieken.
+
+*Aantekeningen* (JSON-object, dus alleen van toepassing op de BRP Berichten API):: Dit object bevat alle aantekeningen over uitspraken van rechtbanken die betrekking hebben op het gezag over de minderjarige die is aangeduid met het burgerservicenummer in het <<Og21,Og21>>-bericht, in omgekeerde chronologische volgorde, dus de meest recente aantekening eerst.
+
+[width="100%",cols="3%,3%,24%,15%,10%,45%",options="header",]
+|===
+3+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in de BRP
+3+|aantekeningen |array of objects |nee
+|Indien aanwezig: bevat 1 of meer rechtsfeiten, in chronologische volgorde, met de meest recente eerst.
+| 2+|ingangsdatum |string |nee
+|De ingangsdatum van het rechtsfeit. Is verplicht aanwezig in nieuwe aantekeningen, maar kan ontbreken in oudere aantekeningen omdat het CGR deze datum in het verleden niet heeft opgeslagen. Formaat: jjjjmmdd.
+| 2+|beslissingsdatum |string |ja
+|De datum van de beslissing van het rechtsfeit. Formaat: jjjjmmdd.
+| 2+|beslissendeInstantie |string |nee
+|Instantienaam van de rechtbank die de beslissing heeft genomen. Kan ontbreken in oudere aantekeningen. Maximaal 120 posities.
+| 2+|beslissingscategorie |string |nee
+|De categorie van het rechtsfeit, bijvoorbeeld "Gezag" of "Voogdij". Kan ontbreken in oudere aantekeningen. Maximaal 50 posities; kan leeg zijn ("").
+| 2+|beslissingsnaam |string |nee
+|Het specifieke type beslissing binnen de categorie, bijvoorbeeld "Gezamenlijk gezag" of "Beëindiging voogdij". Kan ontbreken in oudere aantekeningen. Maximaal 255 posities; kan leeg zijn ("").
+| 2+|beslissingstekst |string |ja
+|De tekst van de publicatie van het rechtsfeit. Maximaal 2000 posities.
+| 2+|registratiedatum |string |ja
+|De datum van invoer van het rechtsfeit in het gezagsregister. Formaat: jjjjmmdd.
+|===
 
 *Adresfunctie* (1 positie, alfanumeriek):: Dit veld komt voor in de ad hoc adresvraag (<<Xq01,Xq01>> en <<Xf01,Xf01>>) en geeft aan of er gegevens van PL'en moeten worden verstrekt, waarvoor geldt dat rubriek <<e1010,08.10.10>>
 * de waarde "B" heeft (Adresfunctie heeft de waarde "B") of
@@ -816,12 +858,44 @@ Als het rechtsfeit wel verandering in de persoonsidentificerende gegevens veroor
 
 *Lengte bericht* (5 posities, numeriek, niet van toepassing op berichten via de BRP Berichten API):: De lengte van de tekst van het vrije bericht (<<Vb01,Vb01>> en <<Vb02,Vb02>>).
 
+*Minderjarige* (JSON-object, dus alleen van toepassing op de BRP Berichten API):: Dit object bevat gegevens over de minderjarige waarop de inhoud van het <<Og21,Og21>>-bericht betrekking heeft. 
+[width="100%",cols="3%,3%,24%,15%,10%,45%",options="header"]
+|===
+3+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in de BRP
+3+|minderjarige |object |ja |
+| 2+|burgerservicenummer |string |ja
+|Wordt vergeleken met 01.01.20 Burgerservicenummer
+|===
+
 *Oud A‑nummer* (10 posities, numeriek, in de BRP Berichten API: oudANummer):: Na een A‑nummerwijziging staat in het betreffende synchronisatiebericht (<<Lg01,Lg01>>) het oude A‑nummer van de persoon in dit veld. De standaardwaarde is "0000000000".
+
+*Registerkaart* (JSON-object, dus alleen van toepassing op de BRP Berichten API):: Dit object bevat gegevens over de registerkaart uit het Centraal Gezagsregister waaraan de inhoud van het <<Og21,Og21>>-bericht betrekking heeft.
+
+[width="100%",cols="3%,3%,24%,15%,10%,45%",options="header"]
+|===
+3+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in de BRP
+3+|registerkaart |object |ja |
+| 2+|registerkaartnummer |string |ja
+|Formaat: jjjj_nnnnnnnn
+|===
 
 *Status* (1 positie, alfanumeriek):: Hiermee wordt aangegeven wat de status is van de in het bericht verstrekte gegevens. Bij de beschrijving van ieder bericht waarin dit veld voorkomt, is aangegeven wat de mogelijke waarden van Status kunnen zijn. +
 De standaardwaarde van Status is "A".
 
 *Te wijzigen tabel* (2 posities, numeriek, in de BRP Berichten API: teWijzigenTabel):: Het nummer van de uit te breiden of te wijzigen tabel ter identificatie van die tabel.
+
+*Uittreksel* (JSON-object, dus alleen van toepassing op de BRP Berichten API):: Dit object bevat gegevens over  het uittreksel uit het Centraal Gezagsregister waarop de inhoud van het <<Og21,Og21>>-bericht betrekking heeft.
+[width="100%",cols="3%,3%,24%,15%,10%,45%",options="header"]
+|===
+3+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in de BRP
+3+|uittreksel |object |ja |
+| 2+|aangemaaktOp |datum/tijd |ja
+|Formaat: jjjjmmddhhmmssμμμ.
+| 2+|verstrekkendeInstantie |string |ja
+|De rechtbank namens wie het bericht wordt verstuurd. Maximaal 120 posities.
+| 2+|toelichting |string |nee
+|De rechtbank kan in dit veld een toelichting geven op de versie van de registerkaart die zij versturen aan de gemeente. Maximaal 2000 posities.
+|===
 
 ====== De autorisatietabelregel in de kop
 
@@ -894,7 +968,7 @@ image::image12.svg[width=566,height=82]
 
 Ter illustratie van bovenbeschreven opbouw van de inhoud volgt onderstaand een voorbeeldbericht. Voor de nummering van de rubrieken wordt verwezen naar het Gegevenswoordenboek.
 
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Bericht++:++:: Verstrekking naam- en nationaliteitsgegevens
 Inhoud++:++:: Zie onderstaande tabel
 
@@ -934,7 +1008,7 @@ In een Xa01-bericht kan de berichtinhoud meerdere plData structuren bevatten. De
 
 Ter illustratie van de hierboven beschreven opbouw van het bericht volgt hieronder een voorbeeldbericht. Voor de nummering van de rubrieken wordt verwezen naar het Gegevenswoordenboek.
 
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Bericht++:++:: Verstrekking naam- en nationaliteitsgegevens
 Inhoud++:++:: Zie onderstaande tabel
 
@@ -1143,7 +1217,7 @@ De webservices van BRP-V zijn uitsluitend te benaderen via het Diginetwerk. Ze m
 
 ==== Opbouw van API berichten
 
-De API's van BRP-V zijn uitsluitend te benaderen via Diginetwerk. Het zijn web API's waarmee over HTTPS gecommuniceerd kan worden. Headers en response codes zijn dan ook conform de HTTP standaard (RFC 7230) en de input en output bestaan altijd uit JSON-berichten (content-type: application/json, of application/hal{plus}json). In foutsituaties wordt een HTTP-statusbericht gestuurd conform RFC 7231 en RFC 7807 in problem/json (content-type: application/problem{plus}json). Voor elk API endpoint worden in <<_berichtuitwisseling_via_de_brp_berichten_api>>, <<_berichten_in_verband_met_de_bijhouding>>, <<_berichten_in_verband_met_verstrekkingen>> en <<_overige_berichten_2>> achtereenvolgens beschreven: de functionaliteit van het endpoint, de methode en de URI waarmee het endpoint aangeroepen kan worden, de parameters die in de URI moeten worden gebruikt (path-parameters en query parameters), de elementen die in de input JSON mogen of zelfs moeten worden meegegeven bij het aanroepen van de API, en de elementen die in de output JSON worden terug gegeven door de API. De API's zijn benaderbaar via de basis-URLs die zijn gepubliceerd op de website van RvIG.
+De API's van BRP-V zijn uitsluitend te benaderen via Diginetwerk. Het zijn web API's waarmee over HTTPS gecommuniceerd kan worden. Headers en response codes zijn dan ook conform de HTTP standaard (RFC 7230) en de input en output bestaan altijd uit JSON-berichten (content-type: application/json, of application/hal+json). In foutsituaties wordt een HTTP-statusbericht gestuurd conform RFC 7231 en RFC 7807 in problem/json (content-type: application/problem+json). Voor elk API endpoint worden in <<_berichtuitwisseling_via_de_brp_berichten_api>>, <<_berichten_in_verband_met_de_bijhouding>>, <<_berichten_in_verband_met_verstrekkingen>> en <<_overige_berichten_2>> achtereenvolgens beschreven: de functionaliteit van het endpoint, de methode en de URI waarmee het endpoint aangeroepen kan worden, de parameters die in de URI moeten worden gebruikt (path-parameters en query parameters), de elementen die in de input JSON mogen of zelfs moeten worden meegegeven bij het aanroepen van de API, en de elementen die in de output JSON worden terug gegeven door de API. De API's zijn benaderbaar via de basis-URLs die zijn gepubliceerd op de website van RvIG.
 
 De berichtencyclus ziet er voor alle API's hetzelfde uit en is weergegeven in onderstaand diagram.
 
@@ -1394,7 +1468,7 @@ Met dit endpoint kunnen verschillende soorten tellingen worden uitgevoerd waarme
 
 URI: {basis_url}/berichten/telling
 
-Method: soort
+Method: GET
 
 ====== Input parameters
 De input is een query parameter:
@@ -1490,21 +1564,27 @@ In het overzicht hierna zijn de berichtencycli gegroepeerd uitgaande van de betr
 * <<_opnemenwijzigen_verblijfstitel_2,5.2.9>>
 
 |Opnemen/wijzigen verblijfstitel
+2+|Gemeenten en de Raad voor de rechtspraak: 
+|
+
+* <<_opnemenwijzigen_gegevens_omtrent_gezag,5.2.10>>
+
+|Opnemen/wijzigen gegevens omtrent gezag 
 2+|Gemeenten, RNI en BRP-V:
 |
 
-* <<_synchronisatie_met_brp_verstrekkingen,5.2.10>>
+* <<_synchronisatie_met_brp_verstrekkingen,5.2.11>>
 
 |Synchronisatie met BRP-V
 |
 
-* <<_synchronisatievraag,5.2.11>>
+* <<_synchronisatievraag,5.2.12>>
 
 |Synchronisatievraag
 2+|Gemeenten, RNI en de synchroniciteitsmailbox:
 |
 
-* <<_synchroniciteit_met_brp_verstrekkingen,5.2.12>>
+* <<_synchroniciteit_met_brp_verstrekkingen,5.2.13>>
 
 |Synchroniciteit met BRP-V
 |===
@@ -1514,63 +1594,63 @@ In het overzicht hierna zijn de berichtencycli gegroepeerd uitgaande van de betr
 3+|Webservices in verband met bevragen door gemeenten en de RNI van de BvBSN:
 |
 
-* <<_webservice_aanvragen_bsn_voorraad_bij_bvbsn,5.2.13>>
+* <<_webservice_aanvragen_bsn_voorraad_bij_bvbsn,5.2.14>>
 
 |GenereerDistribueerNr |Opvragen BSN-nummervoorraad
 |
 
-* <<_webservice_presentievraag_aan_bvbsn,5.2.14>>
+* <<_webservice_presentievraag_aan_bvbsn,5.2.15>>
 
 |MatchIdenGeg |Presentievraag
 3+|
 3+|Webservices in verband met het bevragen door gemeenten en RNI van BRP-V:
 |
 
-* <<_opvragen_persoonslijst_bij_brp_verstrekkingen,5.2.15>>
+* <<_opvragen_persoonslijst_bij_brp_verstrekkingen,5.2.16>>
 
 |VraagPL |Geeft de volledige persoonslijst terug inclusief onjuiste historie
 |
 
-* <<_opvragen_afnemersindicaties,5.2.16>>
+* <<_opvragen_afnemersindicaties,5.2.17>>
 
 |VraagAI |Geeft alle afnemersinidicaties die bij een specifieke persoonslijst staan
 |
 
-* <<_controleren_pl,5.2.17>>
+* <<_controleren_pl,5.2.18>>
 
 |ControleerPL |Controleert de opgestuurde persoonslijst (functie van de webservice StuurGBAbericht)
 3+|
 3+| Webservices en API's in verband met het aanvragen van een voorraad A-nummers door gemeenten, RNI, de Landen en eilanden van het Caribisch gebied of beheerders van BRP-V bij BRP-V:
 |
 
-* <<_aanvragen_a_nummervoorraad_bij_brp_verstrekkingen_via_webservice,5.2.18>>
+* <<_aanvragen_a_nummervoorraad_bij_brp_verstrekkingen_via_webservice,5.2.19>>
 
 |VraagVoorraadAnrs |Webservice die het gevraagde aantal A-nummers verstrekt
 |
 
-* <<_aanvragen_a_nummervoorraad_bij_brp_verstrekkingen_via_api,5.2.19>>
+* <<_aanvragen_a_nummervoorraad_bij_brp_verstrekkingen_via_api,5.2.20>>
 
 |A-Nummer |API die het gevraagde aantal A-nummers verstrekt
 3+|
 3+|Webservices in verband met het indienen van verzoeken door ABO's bij de RNI:
 |
 
-* <<_indienen_verzoek_abo_aan_rni,5.2.20>>
+* <<_indienen_verzoek_abo_aan_rni,5.2.21>>
 
 |DeelnemerOpgave |ABO verzoekt om een inschrijving, wijziging, verificatie of stuurt een aanvullend brondocument op
 |
 
-* <<_beantwoorden_verzoek_abo_door_rni,5.2.21>>
+* <<_beantwoorden_verzoek_abo_door_rni,5.2.22>>
 
 |OpgaveResultaat |RNI stuurt het inhoudelijke resultaat op een DeelnemerOpgave terug
 |
 
-* <<_statusverzoeken_abo_opvragen_aan_rni,5.2.22>>
+* <<_statusverzoeken_abo_opvragen_aan_rni,5.2.23>>
 
 |DeelnemerAanvraag |ABO verzoekt om statusinformatie van een of meer ingediende DeelnemerOpgaven
 |===
 
-De berichtencycli 5.2.2 t/m 5.2.12 kunnen behalve met de mailboxserver ook via de BRP Berichten API worden uitgewisseld.
+De berichtencycli 5.2.2 t/m 5.2.9 en 5.2.11 t/m 5.2.13 kunnen behalve met de mailboxserver ook via de BRP Berichten API worden uitgewisseld. De berichtencyclus 5.2.10 kan uitsluitend via de BRP Berichten API worden uitgewisseld. 
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -2113,6 +2193,7 @@ De PL van de gezochte persoon is verhuisd. Als uit de kop van het <<Tf21,Tf21>>-
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
+
 ==== Opnemen verwijsgegevens
 
 [.text-center]
@@ -2374,6 +2455,64 @@ De Minister van Justitie kan een nieuwe cyclus starten door een <<Og11,Og11>>-be
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
+==== Opnemen/wijzigen gegevens omtrent gezag
+
+[.text-center]
+.Schematische weergave Opnemen gegevens omtrent gezag
+image::image37a.svg[width=566,height=328]
+
+===== Inleiding
+
+In het Centraal Gezagsregister (CGR) staan alle beslissingen van rechtbanken die genomen zijn over het gezag over een minderjarig kind. Wat er over het gezag over een minderjarige in de BRP wordt opgenomen, moet worden gebaseerd op deze beslissingen in het CGR. Een beslissing over het gezag over een minderjarig kind wordt door middel van deze cyclus bekend gemaakt aan de gemeente van inschrijving. 
+
+===== Toelichting
+
+Het normale verloop van de cyclus bestaat uit de volgende stappen: 
+
+. *Raad voor de rechtspraak* +
+De Raad voor de rechtspraak doet een verzoek aan RvIG om een beslissing omtrent het gezag over een minderjarige door te sturen aan de gemeente van inschrijving van die minderjarige, door middel van het versturen van een <<Og21,Og21>>-bericht naar de routeringsvoorziening van RvIG. 
+. *RvIG routeringsvoorziening* +
+Na controle of het bericht afkomstig is van de Raad voor de rechtspraak wordt, met behulp van de ontvangen identificerende gegevens in het <<Og21,Og21>>-bericht, gezocht naar een unieke PL in de BRP-V. In het zoekproces worden alle PL'en betrokken, behalve de met reden "F" opgeschorte PL'en. Als de gevonden PL in de BRP-V is geblokkeerd, dan houdt de RvIG routeringsvoorziening het <<Og21,Og21>>-bericht een configureerbaar aantal keren een configureerbare periode vast en herhaalt de stappen vanaf "Zoek persoon in BRP-V". In alle andere gevallen wordt gecontroleerd bij welke gemeente van inschrijving de PL zich bevindt. Naar die gemeente wordt een vrij bericht (<<Vb01,Vb01>>) gestuurd met de inhoud van het <<Og21,Og21>>-bericht. Als blijkt dat het om een RNI-PL gaat, dan wordt het <<Vb01,Vb01>>-bericht gestuurd naar de laatste gemeente van inschrijving voor de opschorting van de PL. Als de PL zich in een gemeente bevindt, wordt het <<Vb01,Vb01>>-bericht doorgestuurd naar de actuele gemeente van inschrijving. 
+. *Gemeente van inschrijving* +
+Met behulp van de ontvangen identificerende gegevens in het <<Vb01,Vb01>>-bericht wordt gezocht naar een unieke PL. In het zoekproces worden alle PL'en betrokken, behalve de met reden "F" opgeschorte PL'en. Daarbij geldt dat de gegevens uit het <<Vb01,Vb01>>-bericht alleen dan op een met reden "O" opgeschorte PL kan worden verwerkt, als de datum opschorting ligt na de ingangsdatum in het <<Vb01,Vb01>>-bericht. Als de PL wordt gevonden in het verwijsbestand en daaruit blijkt dat de PL naar de RNI is verhuisd, wordt een verzoek gericht tot RvIG om wijziging van de PL of om het opnemen van een documentindicatie, door middel van het daartoe bestemde formulier. Als de datum opschorting vóór of op de ingangsdatum ligt, wordt door RvIG alleen een documentindicatie opgenomen.
+. *RvIG routeringsvoorziening* +
+De <<Vb01,Vb01>>-cyclus voorziet niet in een antwoordbericht, dus de routeringsvoorziening ontvangt geen verwerkbevestiging van de gemeente. Dat betekent dat de routeringsvoorziening er, zodra een <<Vb01,Vb01>>-bericht is verzonden naar een gemeente, vanuit gaat dat de gegevens kunnen worden verwerkt. De routeringsvoorziening stuurt geen verwerkbevestiging naar de Raad voor de rechtspraak.
+. *Raad voor de rechtspraak* +
+Als een foutbericht uitblijft, gaat de Raad voor de rechtspraak er vanuit dat de procedure correct is afgerond en dat de PL is bijgewerkt.
+
+Bij de uit te voeren stappen kunnen foutsituaties optreden die de volgende acties tot gevolg hebben:
+
+[width="100%",cols="5%,95%a",frame=none,grid=none]
+|===
+
+|[.number]#&#x2460;# |Als de gezochte persoon in de BRP-V niet te vinden is, dan wordt een <<Of21,Of21>>-bericht gestuurd naar de Raad voor de rechtspraak met foutreden "G".
+
+|[.number]#&#x2461;# |Wanneer meerdere personen voldoen aan de identificatie in het <<Og21,Og21>>-bericht, wordt een <<Of21,Of21>>-bericht gestuurd met foutreden "U".
+
+|[.number]#&#x2462;# |Als na een configureerbaar aantal pogingen de gevonden PL in de BRP-V nog steeds is geblokkeerd, dan wordt een <<Of21,Of21>>-bericht gestuurd naar de Raad voor de 
+rechtspraak met foutreden "B".
+
+|[.number]#&#x2463;# |Als de gevonden PL in BRP-V is opgeschort met reden "E" of "M", dan wordt het <<Vb01,Vb01>>-bericht gestuurd naar de laatste gemeente van inschrijving. Als er geen gemeente van inschrijving op de PL te vinden is in de adreshistorie, dan wordt een <<Of21,Of21>>-bericht gestuurd naar de Raad voor de rechtspraak met foutreden "R".
+
+|[.number]#&#x2464;# |Afhankelijk van de foutreden in de kop van het <<Of21,Of21>>-bericht worden de volgende acties ondernomen door de Raad voor de rechtspraak:
+
+*Foutreden B*
+
+Deze foutreden wijst erop dat ook na herhaald opzoeken van de PL in BRP-V er geen gemeente is gevonden waar de PL aanwezig is, omdat er telkens (of nog steeds) een verhuiscyclus open staat. De Raad voor de rechtspraak dient contact op te nemen met RvIG om uit te laten zoeken hoe dit kon gebeuren en waar de PL zich bevindt. Daarna kan een nieuwe cyclus worden gestart.
+
+*Foutreden G*
+
+Deze foutreden kan wijzen op onjuiste identificerende gegevens. De Raad voor de rechtspraak dient, eventueel in overleg met RvIG, uit te zoeken wat de oorzaak is van het identificatieprobleem. Daarna kan een nieuwe cyclus worden gestart.
+
+*Foutreden R*
+
+Deze foutreden wijst erop dat er geen laatste gemeente van inschrijving is gevonden op een PL in de RNI, terwijl er wel een gemeente verantwoordelijk is voor de bijhouding van de gegevens op die PL. De Raad voor de rechtspraak dient contact op te nemen met RvIG om uit te laten zoeken hoe dit kon gebeuren en waarom de adreshistorie ontbreekt op de PL. Daarna kan een nieuwe cyclus worden gestart.
+
+*Foutreden U*
+Deze foutreden wijst erop dat zelfs in BRP-V meer dan één PL is aangetroffen met het burgerservicenummer in het <<Og21,Og21>>-bericht. De Raad voor de rechtspraak dient contact op te nemen met RvIG om uit te laten zoeken wat de oorzaak is van dit probleem. Daarna kan een nieuwe cyclus worden gestart
+|===
+
+
 ==== Synchronisatie met BRP Verstrekkingen
 
 [.text-center]
@@ -2589,12 +2728,12 @@ De output is de volledige persoonslijst, of een melding van een ander resultaat,
 |X011 |Service niet geactiveerd |Melding: Service is niet geactiveerd voor dit account
 |X012 |Wachtwoord verlopen |Melding: Wachtwoord verlopen
 |X013 |Geen autorisatietabelregel |Melding: Geen actuele autorisatietabelregel
-|X018 |Rubriek niet toegestaan |Melding: Niet toegestaan zoekcriterium gebruikt: ++'++rubrieknummer++'++
-|X019 |Rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in zoekcriteria niet toegestaan: ++'++rubrieknummer++'++
+|X018 |Rubriek niet toegestaan |Melding: Niet toegestaan zoekcriterium gebruikt: 'rubrieknummer'
+|X019 |Rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in zoekcriteria niet toegestaan: 'rubrieknummer'
 |X019 |Rubriek niet numeriek |Melding: Numeriek zoekcriterium rubrieknummer bevat geen numerieke waarde
-|X019 |Onjuiste lengte |Melding: Onjuiste lengte voor rubriek: rubrieknummer=++'++waarde++'++
+|X019 |Onjuiste lengte |Melding: Onjuiste lengte voor rubriek: rubrieknummer='waarde'
 |X019 |Geen correcte persoonsidentificatie |Melding: Geen correcte persoonsidentificatie
-|X025 |Gevraagde rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in masker niet toegestaan: ++'++rubrieknummer++'++
+|X025 |Gevraagde rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in masker niet toegestaan: 'rubrieknummer'
 |X027 |Niet geautoriseerd voor opvragen PL |Melding: Niet geautoriseerd voor opvragen PL
 |===
 
@@ -2646,14 +2785,14 @@ Bij onduidelijkheden over het resultaat kan het referentienummer doorgegeven wor
 |X011 |Service niet geactiveerd |Melding: Service is niet geactiveerd voor dit account.
 |X012 |Wachtwoord verlopen |Melding: wachtwoord verlopen
 |X013 |Geen autorisatietabelregel |Melding: Geen actuele autorisatietabelregel. De gehele autorisatietabel ontbreekt of de vragende partij is niet geautoriseerd voor ad hoc vragen.
-|X018 |Rubriek niet toegestaan |Melding: Niet toegestaan zoekcriterium gebruikt: ++'++rubrieknummer++'++
-|X019 |Rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in zoekcriteria niet toegestaan: ++'++rubrieknummer++'++
+|X018 |Rubriek niet toegestaan |Melding: Niet toegestaan zoekcriterium gebruikt: 'rubrieknummer'
+|X019 |Rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in zoekcriteria niet toegestaan: 'rubrieknummer'
 |X019 |Rubriek niet numeriek |Melding: Numeriek zoekcriterium rubrieknummer bevat geen numerieke waarde
-|X019 |Onjuiste lengte |Melding: Onjuiste lengte voor rubriek: rubrieknummer=++'++waarde++'++
+|X019 |Onjuiste lengte |Melding: Onjuiste lengte voor rubriek: rubrieknummer='waarde'
 |X019 |Geen correcte persoonsidentificatie |Melding: Geen correcte persoonsidentificatie
 
 In het vraagbericht zijn A-nr of BSN niet opgenomen.
-|X025 |Gevraagde rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in masker niet toegestaan: ++'++rubrieknummer++'++
+|X025 |Gevraagde rubriek dubbel opgenomen |Melding: Dubbel rubrieknummer in masker niet toegestaan: 'rubrieknummer'
 |X028 |Niet geautoriseerd voor opvragen Afnemersindicaties |Melding: Niet geautoriseerd voor opvragen AI
 
 Afnemer is geen gemeente, RNI of geregistreerde afnemer.
@@ -2683,16 +2822,16 @@ Persoonslijsten die ten onrechte zijn opgenomen in de BRP (opgeschort reden F) m
 ====== Elementen in het vraagbericht
 
 ====== gbabericht
-++<++gbabericht++>++ bevat de te controleren PL. Het betreft een <<Lg01,Lg01>> zoals ook via de mailboxserver wordt verstuurd. Standaard is de codering in Teletex. Optioneel kan worden aangegeven dat de codering UTF-8 is.
+<gbabericht> bevat de te controleren PL. Het betreft een <<Lg01,Lg01>> zoals ook via de mailboxserver wordt verstuurd. Standaard is de codering in Teletex. Optioneel kan worden aangegeven dat de codering UTF-8 is.
 
 ====== actie
-De ++<++actie++>++ bevat de waarde: valideer++_++pl.
+De <actie> bevat de waarde: valideer_pl.
 
 ====== aanleiding
-De ++<++aanleiding++>++ is een facultatief gegeven en mag weggelaten worden. Voorgestelde waarde is: kwaliteitscontrole.
+De <aanleiding> is een facultatief gegeven en mag weggelaten worden. Voorgestelde waarde is: kwaliteitscontrole.
 
 ====== berichtnummer
-Het ++<++berichtnummer++>++ bevat de waarde: <<Lg01,Lg01>>.
+Het <berichtnummer> bevat de waarde: <<Lg01,Lg01>>.
 
 ===== Output
 
@@ -2701,19 +2840,19 @@ BRP-V controleert de PL op juistheid en meldt de bevindingen terug.
 ====== Elementen in het antwoordbericht
 
 ====== resultaatcode
-De ++<++resultaatcode++>++ bevat de waarde: pl++_++ok of pl++_++nok of een foutcode.
+De <resultaatcode> bevat de waarde: pl_ok of pl_nok of een foutcode.
 
-pl++_++ok betekent dat de validatie is doorlopen en er geen bevindingen in de PL zijn geconstateerd. +
-pl++_++nok betekent dat de validatie is doorlopen en er een of meer bevindingen zijn geconstateerd. Dan wordt ook de sectie details (elementen code en omschrijving) in het antwoord opgenomen met hierin voor elk van de bevindingen een detail.
+pl_ok betekent dat de validatie is doorlopen en er geen bevindingen in de PL zijn geconstateerd. +
+pl_nok betekent dat de validatie is doorlopen en er een of meer bevindingen zijn geconstateerd. Dan wordt ook de sectie details (elementen code en omschrijving) in het antwoord opgenomen met hierin voor elk van de bevindingen een detail.
 
 ====== toelichting
-Bevat bij een resultaatcode pl++_++ok of pl++_++nok een vermelding van de naam en de versie van het evaluatie-instrument PL heeft gevalideerd. Als de resultaatcode een foutcode bevat dan wordt hier een toelichting op de foutcode opgenomen.
+Bevat bij een resultaatcode pl_ok of pl_nok een vermelding van de naam en de versie van het evaluatie-instrument PL heeft gevalideerd. Als de resultaatcode een foutcode bevat dan wordt hier een toelichting op de foutcode opgenomen.
 
 ====== details
-Wanneer de validatie succesvol is doorlopen en er bevindingen in de PL zijn geconstateerd, dan bevat ++<++details++>++ een of meer detailelementen met elk een code en omschrijving. Het element details is facultatief. Details en de detailelementen code en omschrijving zijn afwezig als resultaatcode pl++_++ok of een foutcode bevat.
+Wanneer de validatie succesvol is doorlopen en er bevindingen in de PL zijn geconstateerd, dan bevat <details> een of meer detailelementen met elk een code en omschrijving. Het element details is facultatief. Details en de detailelementen code en omschrijving zijn afwezig als resultaatcode pl_ok of een foutcode bevat.
 
 ====== code
-++<++code++>++ bevat een bevindingscode van vijf tekens. De gebruikte codes komen overeen met de bevindingencodes die worden gehanteerd in het evaluatie-instrument en zijn aan uitbreiding en verandering onderhevig. Iedere code bestaat uit een letter gevolgd door vier cijfers.
+<code> bevat een bevindingscode van vijf tekens. De gebruikte codes komen overeen met de bevindingencodes die worden gehanteerd in het evaluatie-instrument en zijn aan uitbreiding en verandering onderhevig. Iedere code bestaat uit een letter gevolgd door vier cijfers.
 
 ====== omschrijving
 Bij iedere bevinding wordt de omschrijving toegevoegd zoals die in het evaluatie-instrument is opgenomen.
@@ -2734,10 +2873,10 @@ Onderstaande tabel bevat de meldingen waarbij foutcodes meegegeven worden. Naast
 |X011 |Controleren PL is alleen te gebruiken door gemeenten of de RNI. Behoort de vraagsteller niet tot deze groep, dan volgt deze foutmelding. |Melding: Service is niet geactiveerd voor dit account
 |X012 |Wachtwoord verlopen |Melding: Wachtwoord verlopen
 |X013 |Geen actuele autorisatietabelregel |Melding: Geen actuele autorisatietabelregel
-|X021 |Onbekende actie |Melding: Ongeldige waarde voor parameter ++<++actie++>++
-|X021 |Mismatch tussen berichtnummer en berichtinhoud |Melding: Ongeldige waarde voor parameter ++<++berichtnummer++>++
-|X021 |Berichtnummer is niet <<Lg01,Lg01>> |Melding: Ongeldige waarde voor parameter ++<++berichtnummer++>++
-|X021 |<<Lg01,Lg01>> bericht is niet valide |Melding: Ongeldige waarde voor parameter ++<++gbabericht++>++
+|X021 |Onbekende actie |Melding: Ongeldige waarde voor parameter <actie>
+|X021 |Mismatch tussen berichtnummer en berichtinhoud |Melding: Ongeldige waarde voor parameter <berichtnummer>
+|X021 |Berichtnummer is niet <<Lg01,Lg01>> |Melding: Ongeldige waarde voor parameter <berichtnummer>
+|X021 |<<Lg01,Lg01>> bericht is niet valide |Melding: Ongeldige waarde voor parameter <gbabericht>
 |===
 
 ifdef::backend-pdf[<<<]
@@ -2756,7 +2895,7 @@ De webservice VraagVoorraadAnrs is uitsluitend te gebruiken door gemeenten, de R
 ===== Input
 
 ====== aantal
-Het element ++<++aantal++>++ bevat het gevraagde aantal A-nummers. Deze parameter heeft een technisch maximale waarde van 1.000.000. Er is echter een limiet dat per aanvrager verschillend kan zijn. Deze limiet is opgesteld aan de hand van het aantal inwoners van de gemeente; zie onderstaande tabel. Als er geen aantal meegegeven wordt, wordt door de server het resterende toegestane aantal A-nummers teruggegeven voor de betreffende periode.
+Het element <aantal> bevat het gevraagde aantal A-nummers. Deze parameter heeft een technisch maximale waarde van 1.000.000. Er is echter een limiet dat per aanvrager verschillend kan zijn. Deze limiet is opgesteld aan de hand van het aantal inwoners van de gemeente; zie onderstaande tabel. Als er geen aantal meegegeven wordt, wordt door de server het resterende toegestane aantal A-nummers teruggegeven voor de betreffende periode.
 
 Als het opgegeven aantal gelijk aan nul is, dan wordt een lege lijst met A-nummers versterkt, met daarbij de actuele waardes van gebruikerResterend, gebruikerLimiet en gebruikerReset.
 
@@ -2787,7 +2926,7 @@ Bij elke aanroep van de webservice wordt gecontroleerd of deze is gedaan met een
 
 ===== Output
 
-Het antwoordbericht bevat ofwel een element ++<++aNummerData++>++, ofwel een element ++<++fout++>++. In het element ++<++aNummerData++>++ komt een lijst A-nummers voor, elk in een element ++<++aNummers++>++, en een element ++<++limiet++>++. In het element ++<++limiet++>++ komen de elementen ++<++gebruikerResterend++>++, ++<++gebruikerLimiet++>++ en (optioneel) ++<++gebruikerReset++>++ voor.
+Het antwoordbericht bevat ofwel een element <aNummerData>, ofwel een element <fout>. In het element <aNummerData> komt een lijst A-nummers voor, elk in een element <aNummers>, en een element <limiet>. In het element <limiet> komen de elementen <gebruikerResterend>, <gebruikerLimiet> en (optioneel) <gebruikerReset> voor.
 
 ====== aNummers
 Elk A-nummer wordt in een afzonderlijk element opgenomen. Als het gevraagde aantal nul is, dan worden geen A-nummers opgenomen.
@@ -2824,15 +2963,15 @@ ifdef::backend-html5[''']
 
 Endpoint voor het aanvragen van een nieuwe voorraad A-nummers. Met dit endpoint kunnen gemeenten en RNI, maar ook het Caribische deel van het Koninkrijk, een nieuwe voorraad A-nummers aanvragen ten behoeve van nieuwe inschrijvingen in de BRP of PIVA.
 
-URI: ++{++basis++_++url}/a-nummers
+URI: {basis_url}/a-nummers
 
 Method: GET
 
-Voor de basis++_++url en de gedetailleerde functionele en technische specificaties van de A-nummer API, zie de Open API Specificaties op de website van RvIG.
+Voor de basis_url en de gedetailleerde functionele en technische specificaties van de A-nummer API, zie de Open API Specificaties op de website van RvIG.
 
 ===== Input
 
-De input is een query parameter met een sleutel met de naam ++<++aantal++>++ (bijvoorbeeld GET ++{++basis++_++url}/a-nummers?aantal=1000). Deze parameter is optioneel en geeft het aantal A-nummers weer dat teruggegeven moet worden. De maximale waarde die gegeven kan worden is 1.000.000, maar aan het aantal dat de gebruiker mag opvragen zit een limiet dat per aanvrager verschillend kan zijn. Die limiet is opgesteld aan de hand van het aantal inwoners van de gemeente. Als er geen aantal meegegeven wordt, wordt door de server het resterende toegestane aantal A-nummers teruggegeven in de betreffende periode. Als het aantal 0 meegegeven wordt, wordt een lege lijst A-nummers teruggegeven, maar met de standaard aanwezige informatie over actuele limieten.
+De input is een query parameter met een sleutel met de naam <aantal> (bijvoorbeeld GET {basis_url}/a-nummers?aantal=1000). Deze parameter is optioneel en geeft het aantal A-nummers weer dat teruggegeven moet worden. De maximale waarde die gegeven kan worden is 1.000.000, maar aan het aantal dat de gebruiker mag opvragen zit een limiet dat per aanvrager verschillend kan zijn. Die limiet is opgesteld aan de hand van het aantal inwoners van de gemeente. Als er geen aantal meegegeven wordt, wordt door de server het resterende toegestane aantal A-nummers teruggegeven in de betreffende periode. Als het aantal 0 meegegeven wordt, wordt een lege lijst A-nummers teruggegeven, maar met de standaard aanwezige informatie over actuele limieten.
 
 ===== Controles
 
@@ -2854,7 +2993,7 @@ Het aantal A-nummers dat de gebruiker mag opvragen binnen één periode.
 De datum waarop de limiet gereset wordt en de gebruiker weer nieuwe A-nummers kan opvragen, in het formaat volgens de RFC-2616. Voorbeeld: Fri, 31 Dec 2022 23:59:59 GMT.
 
 ====== Retry-After
-In het geval er geen A-nummers meer opgevraagd mogen worden omdat de limiet bereikt is (HTTP foutcode 429), wordt er een response header element ++<++Retry-After++>++ opgenomen. Die bevat de datum waarop de limiet gereset wordt en waarna de gebruiker weer nieuwe A-nummers kan opvragen. Deze datum heeft het formaat volgens de RFC-2616 specificatie. Voorbeeld: Fri, 31 Dec 2022 23:59:59 GMT.
+In het geval er geen A-nummers meer opgevraagd mogen worden omdat de limiet bereikt is (HTTP foutcode 429), wordt er een response header element <Retry-After> opgenomen. Die bevat de datum waarop de limiet gereset wordt en waarna de gebruiker weer nieuwe A-nummers kan opvragen. Deze datum heeft het formaat volgens de RFC-2616 specificatie. Voorbeeld: Fri, 31 Dec 2022 23:59:59 GMT.
 
 ===== Foutsituaties
 
@@ -2909,12 +3048,12 @@ Als antwoord op het opgavebericht stuurt de RNI onmiddellijk (synchroon) een ont
 |Foutcode |Conditie |Toelichting
 |100 |Er is een technische fout opgetreden. |Indien dit vaker voorkomt, moet contact opgenomen worden met de RNI-registratiehouder.
 |101 |Niet geautoriseerd. |Indien dit niet overeenstemt met rapport ketentest: neem contact op met RvIG, Functioneel Beheer RNI.
-|103 |De opgave met RNI referentienummer ++<++referentienummer++>++ is ingetrokken. |Dit zou duiden op een verkeerde versie van de WSDL: neem contact op met RvIG, Functioneel Beheer RNI.
-|104 |Deelnemer heeft al eerder een opgave gedaan met uw referentienummer ++<++referentienummer++>++ |Dit duidt op een fout in het proces. +
+|103 |De opgave met RNI referentienummer <referentienummer> is ingetrokken. |Dit zou duiden op een verkeerde versie van de WSDL: neem contact op met RvIG, Functioneel Beheer RNI.
+|104 |Deelnemer heeft al eerder een opgave gedaan met uw referentienummer <referentienummer> |Dit duidt op een fout in het proces. +
 Onderzoek de oorzaak.
-|105 |Deelnemer ++<++deelnemerscode++>++ is niet bekend. |Neem contact op met RvIG, Functioneel Beheer RNI.
+|105 |Deelnemer <deelnemerscode> is niet bekend. |Neem contact op met RvIG, Functioneel Beheer RNI.
 |109 |Computervirus aangetroffen. |Dit is een ernstige bevinding. Neem contact op met RvIG, Functioneel beheer RNI en schakel tevens de eigen afdeling van informatiebeveiliging in.
-|110 |Probleem opgetreden tijdens gebruik van externe service. Details: ++<++details++>++ |Neem contact op met RvIG, Functioneel Beheer RNI.
+|110 |Probleem opgetreden tijdens gebruik van externe service. Details: <details> |Neem contact op met RvIG, Functioneel Beheer RNI.
 |200 |PL met het aangeleverde BSN is niet in de RNI aangetroffen. |Opnieuw indienen van de mutatie is nog niet zinvol. Het ABO-systeem bevat (nog) niet de meest actuele gegevens. Onderzoek zo nodig de oorzaak en vraag de meest actuele gegevens op in de BRP.
 |201 |Op basis van het BSN is een PL gevonden maar deze PL heeft een ander A-nummer dan het meegeleverde A-nummer. |Onderzoek de situatie. Mogelijk zijn verstrekkingen met betrekking tot wijzigingen van identificatienummers niet juist verwerkt.
 |202 |Er zijn meerdere PL'en gevonden met het aangeleverde BSN. Voeg aan de identificatie zo mogelijk het A-nummer toe. |Neem contact op met RvIG, Gegevensbeheer RNI.
@@ -2926,21 +3065,21 @@ Onderzoek de oorzaak.
 |1013 |De inschrijvingsopgave is niet uitgevoerd. Reden: Zie DetailsGeconstateerdeFouten. |Corrigeer de inschrijving en dien deze opnieuw in met een nieuwe unieke referentie.
 |1020 |De actualisering is gelijk aan de huidige gegevens op de PL. De actualisering is niet uitgevoerd. |Opnieuw indienen van de mutatie is niet zinvol.
 |1021 |De actualisering is niet consistent met de huidige gegevens op de PL en kan daarom niet doorgevoerd worden. Zie DetailsGeconstateerdeFouten. |Het ABO-systeem bevat (nog) niet de meest actuele gegevens. Ook is het mogelijk dat de gegevens in de RNI actueler (juister, vollediger) zijn dan waarover de ABO beschikt. Onderzoek de situatie.
-|1022 |De PL is opgeschort met reden O (overlijden) en de ingangsdatum van het gegeven (++<++datum ingang geldigheid++>++) ligt na de datum opschorting (++<++datum opschorting dd-mm-jjjj++>++). |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
-|1024 |De actualisering ++<++naam++>++ voldoet inhoudelijk niet aan de voorschriften. Zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|1025 |Op de PL zijn geen gegevens aangetroffen die betrekking hebben op de aangegeven nationaliteit met code ++<++nationaliteitscode++>++ |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
+|1022 |De PL is opgeschort met reden O (overlijden) en de ingangsdatum van het gegeven (<datum ingang geldigheid>) ligt na de datum opschorting (<datum opschorting dd-mm-jjjj>). |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
+|1024 |De actualisering <naam> voldoet inhoudelijk niet aan de voorschriften. Zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
+|1025 |Op de PL zijn geen gegevens aangetroffen die betrekking hebben op de aangegeven nationaliteit met code <nationaliteitscode> |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
 |1026 |De actualiseringsopgave is niet doorgevoerd. Reden: zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1028 |Actualisering ingangsdatum adres buitenland voldoet inhoudelijk niet aan de voorschriften. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1031 |De verificatieopgave voldoet inhoudelijk niet aan de voorschriften. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|1032 |De aangeleverde verificatiedatum ++<++datum++>++ is fout (ligt in de toekomst). |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie
-|1033 |De PL is opgeschort met reden O (overlijden) en de verificatiedatum ligt na de datum opschorting (++<++datum opschorting dd-mm-jjjj++>++). |Onderzoek de situatie.
-|1035 |In de RNI is reeds een latere verificatiedatum (++<++RNI-datum++>++, bron: ++<++deelnemer-meest-recente-verificatie.) geregistreerd dan nu door de deelnemer is aangeleverd (++<++Deelnemer-datum++>++); geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
+|1032 |De aangeleverde verificatiedatum <datum> is fout (ligt in de toekomst). |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie
+|1033 |De PL is opgeschort met reden O (overlijden) en de verificatiedatum ligt na de datum opschorting (<datum opschorting dd-mm-jjjj>). |Onderzoek de situatie.
+|1035 |In de RNI is reeds een latere verificatiedatum (<RNI-datum>, bron: <deelnemer-meest-recente-verificatie.) geregistreerd dan nu door de deelnemer is aangeleverd (<Deelnemer-datum>); geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
 |1036 |De verificatiedatum in de RNI heeft al de waarde die nu door de deelnemer is aangeleverd: geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
 |1037 |De verificatieopgave is niet doorgevoerd. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1041 |Op basis van het bestandskenmerk is vastgesteld dat de scan al bij het dossier is opgenomen. Mogelijk is de opgave dubbel aangeleverd. De scan(s) is (zijn) niet opgenomen. Zie DetailsGeconstateerdeFouten voor de betreffende bestandsnaam. |Opnieuw indienen van de scan is niet zinvol.
 |1303 |Overlijdensdatum mag niet in de toekomst liggen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1304 |Overlijdensdatum mag niet voor geboortedatum liggen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|9999 |++<++unexpected error met nadere omschrijving++>++ |Neem contact op met RvIG, Functioneel Beheer RNI.
+|9999 |<unexpected error met nadere omschrijving> |Neem contact op met RvIG, Functioneel Beheer RNI.
 |===
 
 ifdef::backend-pdf[<<<]
@@ -2978,12 +3117,12 @@ De uitslag van de verwerking wordt asynchroon gestuurd. Dit kan een verwerkbeves
 |Foutcode |Conditie |Toelichting
 |100 |Er is een technische fout opgetreden. |Deze response wordt gegeven bij een technische fout. Indien dit vaker voorkomt, moet contact opgenomen worden met de RNI-registratiehouder.
 |101 |Niet geautoriseerd. |Indien dit niet overeenstemt met rapport ketentest: neem contact op met RvIG, Functioneel Beheer RNI.
-|103 |De opgave met RNI referentienummer ++<++referentienummer++>++ is ingetrokken. |Dit zou duiden op een verkeerde versie van de WSDL: neem contact op met RvIG, Functioneel Beheer RNI.
-|104 |Deelnemer heeft al eerder een opgave gedaan met uw referentienummer ++<++referentienummer++>++ |Dit duidt op een fout in het proces. +
+|103 |De opgave met RNI referentienummer <referentienummer> is ingetrokken. |Dit zou duiden op een verkeerde versie van de WSDL: neem contact op met RvIG, Functioneel Beheer RNI.
+|104 |Deelnemer heeft al eerder een opgave gedaan met uw referentienummer <referentienummer> |Dit duidt op een fout in het proces. +
 Onderzoek de oorzaak.
-|105 |Deelnemer ++<++deelnemerscode++>++ is niet bekend. |Neem contact op met RvIG, Functioneel Beheer RNI.
+|105 |Deelnemer <deelnemerscode> is niet bekend. |Neem contact op met RvIG, Functioneel Beheer RNI.
 |109 |Computervirus aangetroffen. |Dit is een ernstige bevinding. Neem contact op met RvIG, Functioneel beheer RNI en schakel tevens de eigen afdeling van informatiebeveiliging in.
-|110 |Probleem opgetreden tijdens gebruik van externe service. Details: ++<++details++>++ |Neem contact op met RvIG, Functioneel Beheer RNI.
+|110 |Probleem opgetreden tijdens gebruik van externe service. Details: <details> |Neem contact op met RvIG, Functioneel Beheer RNI.
 |200 |PL met het aangeleverde BSN is niet in de RNI aangetroffen. |Opnieuw indienen van de mutatie is nog niet zinvol. Het ABO-systeem bevat (nog) niet de meest actuele gegevens. Onderzoek zo nodig de oorzaak en vraag de meest actuele gegevens op in de BRP.
 |201 |Op basis van het BSN is een PL gevonden maar deze PL heeft een ander A-nummer dan het meegeleverde A-nummer. |Onderzoek de situatie. Mogelijk zijn verstrekkingen met betrekking tot wijzigingen van identificatienummers niet juist verwerkt.
 |202 |Er zijn meerdere PL'en gevonden met het aangeleverde BSN. Voeg aan de identificatie zo mogelijk het A-nummer toe. |Neem contact op met RvIG, Gegevensbeheer RNI.
@@ -2995,21 +3134,21 @@ Onderzoek de oorzaak.
 |1013 |De inschrijvingsopgave is niet uitgevoerd. Reden: Zie DetailsGeconstateerdeFouten. |Corrigeer de inschrijving en dien deze opnieuw in met een nieuwe unieke referentie.
 |1020 |De actualisering is gelijk aan de huidige gegevens op de PL. De actualisering is niet uitgevoerd. |Opnieuw indienen van de mutatie is niet zinvol.
 |1021 |De actualisering is niet consistent met de huidige gegevens op de PL en kan daarom niet doorgevoerd worden. Zie DetailsGeconstateerdeFouten. |Het ABO-systeem bevat (nog) niet de meest actuele gegevens. Ook is het mogelijk dat de gegevens in de RNI actueler (juister, vollediger) zijn dan waarover de ABO beschikt. Onderzoek de situatie.
-|1022 |De PL is opgeschort met reden O (overlijden) en de ingangsdatum van het gegeven (++<++datum ingang geldigheid++>++) ligt na de datum opschorting (++<++datum opschorting dd-mm-jjjj++>++). |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
-|1024 |De actualisering ++<++naam++>++ voldoet inhoudelijk niet aan de voorschriften. Zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|1025 |Op de PL zijn geen gegevens aangetroffen die betrekking hebben op de aangegeven nationaliteit met code ++<++nationaliteitscode++>++ |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
+|1022 |De PL is opgeschort met reden O (overlijden) en de ingangsdatum van het gegeven (<datum ingang geldigheid>) ligt na de datum opschorting (<datum opschorting dd-mm-jjjj>). |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
+|1024 |De actualisering <naam> voldoet inhoudelijk niet aan de voorschriften. Zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
+|1025 |Op de PL zijn geen gegevens aangetroffen die betrekking hebben op de aangegeven nationaliteit met code <nationaliteitscode> |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
 |1026 |De actualiseringsopgave is niet doorgevoerd. Reden: zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1028 |Actualisering ingangsdatum adres buitenland voldoet inhoudelijk niet aan de voorschriften. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1031 |De verificatieopgave voldoet inhoudelijk niet aan de voorschriften. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|1032 |De aangeleverde verificatiedatum ++<++datum++>++ is fout (ligt in de toekomst). |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie
-|1033 |De PL is opgeschort met reden O (overlijden) en de verificatiedatum ligt na de datum opschorting (++<++datum opschorting dd-mm-jjjj++>++). |Onderzoek de situatie.
-|1035 |In de RNI is reeds een latere verificatiedatum (++<++RNI-datum++>++, bron: ++<++deelnemer-meest-recente-verificatie.) geregistreerd dan nu door de deelnemer is aangeleverd (++<++Deelnemer-datum++>++); geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
+|1032 |De aangeleverde verificatiedatum <datum> is fout (ligt in de toekomst). |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie
+|1033 |De PL is opgeschort met reden O (overlijden) en de verificatiedatum ligt na de datum opschorting (<datum opschorting dd-mm-jjjj>). |Onderzoek de situatie.
+|1035 |In de RNI is reeds een latere verificatiedatum (<RNI-datum>, bron: <deelnemer-meest-recente-verificatie.) geregistreerd dan nu door de deelnemer is aangeleverd (<Deelnemer-datum>); geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
 |1036 |De verificatiedatum in de RNI heeft al de waarde die nu door de deelnemer is aangeleverd: geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
 |1037 |De verificatieopgave is niet doorgevoerd. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1041 |Op basis van het bestandskenmerk is vastgesteld dat de scan al bij het dossier is opgenomen. Mogelijk is de opgave dubbel aangeleverd. De scan(s) is (zijn) niet opgenomen. Zie DetailsGeconstateerdeFouten voor de betreffende bestandsnaam. |Opnieuw indienen van de scan is niet zinvol.
 |1303 |Overlijdensdatum mag niet in de toekomst liggen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1304 |Overlijdensdatum mag niet voor geboortedatum liggen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|9999 |++<++unexpected error met nadere omschrijving++>++ |Neem contact op met RvIG, Functioneel Beheer RNI.
+|9999 |<unexpected error met nadere omschrijving> |Neem contact op met RvIG, Functioneel Beheer RNI.
 |===
 
 ifdef::backend-pdf[<<<]
@@ -3060,12 +3199,12 @@ een algemeen verplicht deel Verwerking en een specifiek optioneel deel Informati
 |Foutcode |Conditie |Toelichting
 |100 |Er is een technische fout opgetreden. |Deze response wordt gegeven bij een technische fout. Indien dit vaker voorkomt, moet contact opgenomen worden met de RNI-registratiehouder.
 |101 |Niet geautoriseerd. |Indien dit niet overeenstemt met rapport ketentest: neem contact op met RvIG, Functioneel Beheer RNI.
-|103 |De opgave met RNI referentienummer ++<++referentienummer++>++ is ingetrokken. |Dit zou duiden op een verkeerde versie van de WSDL: neem contact op met RvIG, Functioneel Beheer RNI.
-|104 |Deelnemer heeft al eerder een opgave gedaan met uw referentienummer ++<++referentienummer++>++ |Dit duidt op een fout in het proces. +
+|103 |De opgave met RNI referentienummer <referentienummer> is ingetrokken. |Dit zou duiden op een verkeerde versie van de WSDL: neem contact op met RvIG, Functioneel Beheer RNI.
+|104 |Deelnemer heeft al eerder een opgave gedaan met uw referentienummer <referentienummer> |Dit duidt op een fout in het proces. +
 Onderzoek de oorzaak.
-|105 |Deelnemer ++<++deelnemerscode++>++ is niet bekend. |Neem contact op met RvIG, Functioneel Beheer RNI.
+|105 |Deelnemer <deelnemerscode> is niet bekend. |Neem contact op met RvIG, Functioneel Beheer RNI.
 |109 |Computervirus aangetroffen. |Dit is een ernstige bevinding. Neem contact op met RvIG, Functioneel beheer RNI en schakel tevens de eigen afdeling van informatiebeveiliging in.
-|110 |Probleem opgetreden tijdens gebruik van externe service. Details: ++<++details++>++ |Neem contact op met RvIG, Functioneel Beheer RNI.
+|110 |Probleem opgetreden tijdens gebruik van externe service. Details: <details> |Neem contact op met RvIG, Functioneel Beheer RNI.
 |200 |PL met het aangeleverde BSN is niet in de RNI aangetroffen. |Opnieuw indienen van de mutatie is nog niet zinvol. Het ABO-systeem bevat (nog) niet de meest actuele gegevens. Onderzoek zo nodig de oorzaak en vraag de meest actuele gegevens op in de BRP.
 |201 |Op basis van het BSN is een PL gevonden maar deze PL heeft een ander A-nummer dan het meegeleverde A-nummer. |Onderzoek de situatie. Mogelijk zijn verstrekkingen met betrekking tot wijzigingen van identificatienummers niet juist verwerkt.
 |202 |Er zijn meerdere PL'en gevonden met het aangeleverde BSN. Voeg aan de identificatie zo mogelijk het A-nummer toe. |Neem contact op met RvIG, Gegevensbeheer RNI.
@@ -3077,21 +3216,21 @@ Onderzoek de oorzaak.
 |1013 |De inschrijvingsopgave is niet uitgevoerd. Reden: Zie DetailsGeconstateerdeFouten. |Corrigeer de inschrijving en dien deze opnieuw in met een nieuwe unieke referentie.
 |1020 |De actualisering is gelijk aan de huidige gegevens op de PL. De actualisering is niet uitgevoerd. |Opnieuw indienen van de mutatie is niet zinvol.
 |1021 |De actualisering is niet consistent met de huidige gegevens op de PL en kan daarom niet doorgevoerd worden. Zie DetailsGeconstateerdeFouten. |Het ABO-systeem bevat (nog) niet de meest actuele gegevens. Ook is het mogelijk dat de gegevens in de RNI actueler (juister, vollediger) zijn dan waarover de ABO beschikt. Onderzoek de situatie.
-|1022 |De PL is opgeschort met reden O (overlijden) en de ingangsdatum van het gegeven (++<++datum ingang geldigheid++>++) ligt na de datum opschorting (++<++datum opschorting dd-mm-jjjj++>++). |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
-|1024 |De actualisering ++<++naam++>++ voldoet inhoudelijk niet aan de voorschriften. Zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|1025 |Op de PL zijn geen gegevens aangetroffen die betrekking hebben op de aangegeven nationaliteit met code ++<++nationaliteitscode++>++ |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
+|1022 |De PL is opgeschort met reden O (overlijden) en de ingangsdatum van het gegeven (<datum ingang geldigheid>) ligt na de datum opschorting (<datum opschorting dd-mm-jjjj>). |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
+|1024 |De actualisering <naam> voldoet inhoudelijk niet aan de voorschriften. Zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
+|1025 |Op de PL zijn geen gegevens aangetroffen die betrekking hebben op de aangegeven nationaliteit met code <nationaliteitscode> |Onderzoek de situatie en neem zo nodig contact op met RvIG, Gegevensbeheer RNI.
 |1026 |De actualiseringsopgave is niet doorgevoerd. Reden: zie DetailsGeconstateerdeFouten |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1028 |Actualisering ingangsdatum adres buitenland voldoet inhoudelijk niet aan de voorschriften. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1031 |De verificatieopgave voldoet inhoudelijk niet aan de voorschriften. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|1032 |De aangeleverde verificatiedatum ++<++datum++>++ is fout (ligt in de toekomst). |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie
-|1033 |De PL is opgeschort met reden O (overlijden) en de verificatiedatum ligt na de datum opschorting (++<++datum opschorting dd-mm-jjjj++>++). |Onderzoek de situatie.
-|1035 |In de RNI is reeds een latere verificatiedatum (++<++RNI-datum++>++, bron: ++<++deelnemer-meest-recente-verificatie.) geregistreerd dan nu door de deelnemer is aangeleverd (++<++Deelnemer-datum++>++); geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
+|1032 |De aangeleverde verificatiedatum <datum> is fout (ligt in de toekomst). |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie
+|1033 |De PL is opgeschort met reden O (overlijden) en de verificatiedatum ligt na de datum opschorting (<datum opschorting dd-mm-jjjj>). |Onderzoek de situatie.
+|1035 |In de RNI is reeds een latere verificatiedatum (<RNI-datum>, bron: <deelnemer-meest-recente-verificatie.) geregistreerd dan nu door de deelnemer is aangeleverd (<Deelnemer-datum>); geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
 |1036 |De verificatiedatum in de RNI heeft al de waarde die nu door de deelnemer is aangeleverd: geen wijziging doorgevoerd. |Opnieuw indienen van de verificatie is niet zinvol.
 |1037 |De verificatieopgave is niet doorgevoerd. In DetailsGeconstateerdeFouten staat een opsomming van de constateringen. |Corrigeer de verificatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1041 |Op basis van het bestandskenmerk is vastgesteld dat de scan al bij het dossier is opgenomen. Mogelijk is de opgave dubbel aangeleverd. De scan(s) is (zijn) niet opgenomen. Zie DetailsGeconstateerdeFouten voor de betreffende bestandsnaam. |Opnieuw indienen van de scan is niet zinvol.
 |1303 |Overlijdensdatum mag niet in de toekomst liggen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
 |1304 |Overlijdensdatum mag niet voor geboortedatum liggen. |Corrigeer de mutatie en dien deze opnieuw in met een nieuwe unieke referentie.
-|9999 |++<++unexpected error met nadere omschrijving++>++ |Neem contact op met RvIG, Functioneel Beheer RNI.
+|9999 |<unexpected error met nadere omschrijving> |Neem contact op met RvIG, Functioneel Beheer RNI.
 |===
 
 ifdef::backend-pdf[<<<]
@@ -3123,7 +3262,7 @@ ifdef::backend-html5[''']
 ===== Beschrijving van de BRP-berichten
 
 [#Ib01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ib01
 Berichtnaam:: Verhuizen PL intergemeentelijk
 Omschrijving:: Het bericht waarmee de gehele PL (inclusief historie) door de gemeente van vertrek naar de gemeente van vestiging gestuurd wordt.
@@ -3138,7 +3277,7 @@ herhaling = 1 positie +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
@@ -3151,7 +3290,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#If01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: If01
 Berichtnaam:: Fout: PL niet te verzenden
 Omschrijving:: Indien de gemeente van vertrek niet in staat is de PL te verzenden, volgt dit bericht onder vermelding van de foutreden die verzending niet mogelijk maakt.
@@ -3165,7 +3304,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 B =::: PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 E =::: bijhouden PL opgeschort wegens emigratie
 G =::: persoon komt niet voor
@@ -3173,9 +3312,9 @@ M =::: bijhouden PL opgeschort wegens Ministerieel besluit
 O =::: bijhouden PL opgeschort wegens overlijden
 U =::: eenduidige identificatie niet gelukt
 V =::: persoon is verhuisd naar gemeente "code"
-gemeente = 4 posities +
 --
 +
+gemeente = 4 posities +
 A‑nummer = 10 posities
 Inhoud bevat:: de bij het <<Ii01,Ii01>>-bericht opgegeven identificerende gegevens.
 
@@ -3183,7 +3322,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#If21]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: If21
 Berichtnaam:: Fout: de ontvangen PL is niet de aangevraagde
 Omschrijving:: Indien de gemeente van vestiging een PL ontvangt die niet voldoet aan de opgegeven identificatie, dan volgt dit bericht.
@@ -3200,7 +3339,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#If31]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: If31
 Berichtnaam:: Fout: de verwijsgegevens zijn niet correct
 Omschrijving:: Indien de gemeente van vertrek verwijsgegevens ontvangt die niet in overeenstemming zijn met de via het <<Ib01,Ib01>>-bericht verstuurde PL, wordt dit bericht verstuurd.
@@ -3217,7 +3356,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#If41]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: If41
 Berichtnaam:: Fout: verwijsgegevens kunnen niet worden opgenomen
 Omschrijving:: Indien de gemeente van vertrek dan wel de RNI niet in staat is de verwijsgegevens op te nemen, volgt dit bericht onder vermelding van de foutreden die opname niet mogelijk maakt.
@@ -3231,13 +3370,13 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is aanwezig en niet geblokkeerd
 B =::: PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 V =::: persoon is verhuisd naar gemeente "code"
-gemeente = 4 posities
 --
 +
+gemeente = 4 posities +
 A‑nummer = 10 posities
 Inhoud bevat:: rubriek <<e0110,21.01.10>> A‑nummer uit het <<Iv11,Iv11>>-bericht.
 
@@ -3245,7 +3384,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ii01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ii01
 Berichtnaam:: Initiatie intergemeentelijke verhuizing
 Omschrijving:: Het bericht dat de gemeente van vestiging stuurt aan de gemeente van vertrek om kenbaar te maken dat de PL overgezonden dient te worden.
@@ -3257,13 +3396,13 @@ Kop bevat::
 random key = 8 posities +
 berichtnummer = 4 posities +
 herhaling = 1 positie
-Inhoud bevat:: persoonsidentificerende gegevens.
+Inhoud bevat:: rubriek <<e0110,01.01.10>> A-nummer en/of rubriek <<e0120,01.01.20>> Burgerservicenummer.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Iv01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Iv01
 Berichtnaam:: Verwijsgegevens
 Omschrijving:: Het bericht waarmee de verwijsgegevens door de gemeente van vestiging naar de gemeente van vertrek gestuurd worden.
@@ -3289,7 +3428,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Iv11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Iv11
 Berichtnaam:: Verwijsgegevens
 Omschrijving:: Het bericht waarmee de verwijsgegevens door de gemeente van inschrijving dan wel de RNI naar de vorige gemeente van inschrijving dan wel naar de RNI gestuurd worden.
@@ -3315,14 +3454,14 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Iv21]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Iv21
 Berichtnaam:: Verificatie verwijsgegevens
 Omschrijving:: Het bericht waarmee de verwijsgegevens ter controle door de vorige gemeente van inschrijving dan wel de RNI teruggestuurd worden aan de gemeente van inschrijving dan wel aan de RNI.
 Te verzenden door:: gemeente van vertrek, RNI
 Te verzenden aan:: gemeente van vestiging, RNI
 Volgt op bericht:: <<Iv11,Iv11>>
-Wordt gevolgd door::
+Wordt gevolgd door:: {empty}
 Kop bevat::
 random key = 8 posities +
 berichtnummer = 4 posities +
@@ -3333,7 +3472,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Jb01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Jb01
 Berichtnaam:: Verhuizen PL van RNI naar gemeente
 Omschrijving:: Het bericht waarmee de gehele PL (inclusief historie) door de RNI naar de gemeente van vestiging gestuurd wordt.
@@ -3348,7 +3487,7 @@ herhaling = 1 positie +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
 R =::: bijhouden PL opgeschort wegens aanleg in de RNI op "datum"
@@ -3361,7 +3500,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Jf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Jf01
 Berichtnaam:: Fout: PL niet te verzenden
 Omschrijving:: Indien de RNI niet in staat is de PL te verzenden, volgt dit bericht onder vermelding van de foutreden die verzending niet mogelijk maakt.
@@ -3374,7 +3513,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 B =::: PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 G =::: persoon komt niet voor
@@ -3391,7 +3530,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Jf21]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Jf21
 Berichtnaam:: Fout: de ontvangen PL is niet de aangevraagde
 Omschrijving:: Indien de gemeente van vestiging een PL ontvangt die niet voldoet aan de opgegeven identificatie, dan volgt dit bericht.
@@ -3408,7 +3547,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Jf31]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Jf31
 Berichtnaam:: Fout: de verwijsgegevens zijn niet correct
 Omschrijving:: Indien de RNI verwijsgegevens ontvangt die niet in overeenstemming zijn met de via het <<Jb01,Jb01>>-bericht verstuurde PL, wordt dit bericht verstuurd.
@@ -3425,7 +3564,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ji01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ji01
 Berichtnaam:: Initiatie verhuizing PL van RNI naar gemeente
 Omschrijving:: Het bericht dat de gemeente van vestiging stuurt aan de RNI om kenbaar te maken dat de PL overgezonden dient te worden.
@@ -3437,13 +3576,13 @@ Kop bevat::
 random key = 8 posities +
 berichtnummer = 4 posities +
 herhaling = 1 positie
-Inhoud bevat:: persoonsidentificerende gegevens.
+Inhoud bevat:: rubriek <<e0110,01.01.10>> A-nummer en/of rubriek <<e0120,01.01.20>> Burgerservicenummer.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Jv01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Jv01
 Berichtnaam:: Verwijsgegevens
 Omschrijving:: Het bericht waarmee de verwijsgegevens door de gemeente van vestiging naar de RNI gestuurd worden.
@@ -3469,7 +3608,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#La01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: La01
 Berichtnaam:: Synchronisatieantwoord
 Omschrijving:: Antwoord op het verzoek van BRP-V om een kopie van de PL.
@@ -3486,7 +3625,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Lf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Lf01
 Berichtnaam:: Fout: synchronisatievraag niet te beantwoorden
 Omschrijving:: Dit bericht wordt verstuurd wanneer de gemeente van inschrijving dan wel de RNI de gevraagde persoon niet in het PL-bestand kan vinden.
@@ -3500,7 +3639,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 G =::: persoon komt niet voor
 U =::: eenduidige identificatie niet gelukt
 V =::: persoon is verhuisd naar gemeente "code"
@@ -3513,7 +3652,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Lg01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Lg01
 Berichtnaam:: Synchronisatiebericht
 Omschrijving:: Dit bericht wordt verstuurd om: +
@@ -3537,7 +3676,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Lq01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Lq01
 Berichtnaam:: Synchronisatievraag
 Omschrijving:: Het verzoek van BRP-V om een kopie van de PL te ontvangen.
@@ -3555,7 +3694,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Of11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Of11
 Berichtnaam:: Fout: opnemen/wijzigen verblijfstitel niet mogelijk
 Omschrijving:: Foutbericht omdat een verzoek tot opnemen/wijzigen van gegevens omtrent de verblijfstitel niet uitgevoerd kan worden en waarom dit niet kan.
@@ -3569,7 +3708,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 B =::: PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 G =::: persoon niet gevonden
 I =::: persoon is Nederlander of wordt behandeld als Nederlander
@@ -3586,8 +3725,38 @@ Inhoud bevat:: {empty}
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
+[#Of21]
+[horizontal,labelwidth=35,itemwidth=65]
+Berichtnummer:: Of21
+Berichtnaam:: Fout: opnemen/wijzigen gezag niet mogelijk
+Omschrijving:: Foutbericht omdat een verzoek tot opnemen/wijzigen van gegevens omtrent gezag over een minderjarig kind niet uitgevoerd kan worden en waarom dit niet kan. 
+Te verzenden door:: RvIG routeringsvoorziening
+Te verzenden aan:: Raad voor de rechtspraak
+Volgt op bericht:: <<Og21,Og21>>
+Wordt gevolgd door:: {empty}
+Kop bevat::
+berichtnummer = 4 posities +
+foutreden = 1 positie
++
+--
+[horizontal,labelwidth=5,itemwidth=95]
+B =::: PL is geblokkeerd i.v.m. verhuizing
+G =::: persoon niet gevonden
+R =::: er is geen gemeente van inschrijving aangetroffen waar de persoon was ingeschreven voor opschorting
+U =::: er is meer dan één persoon gevonden met het opgestuurde burgerservicenummer 
+
+--
++
+datum = 8 posities +
+gemeente = 4 posities +
+burgerservicenummer = 9 posities
+Inhoud bevat:: {empty}
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
 [#Og11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Og11
 Berichtnaam:: Opnemen/wijzigen gegevens verblijfstitel
 Omschrijving:: Het bericht waarmee de Minister van Justitie gegevens omtrent de verblijfstitel van een bepaalde persoon kenbaar maakt.
@@ -3620,8 +3789,28 @@ Alle genoemde rubrieken dienen voor te komen in het bericht. Indien het oude of 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
+[#Og21]
+[horizontal,labelwidth=35,itemwidth=65]
+Berichtnummer:: Og21
+Berichtnaam:: Opnemen/wijzigen gegevens omtrent gezag 
+Omschrijving:: Het bericht waarmee de Raad voor de rechtspraak gegevens omtrent het gezag over een minderjarig kind kenbaar maakt. 
+Te verzenden door:: Raad voor de rechtspraak
+Te verzenden aan:: RvIG routeringsvoorziening
+Volgt op bericht:: {empty} 
+Wordt gevolgd door:: niets of <<Of21,Of21>>
+Kop bevat::
+berichtnummer = 4 posities +
+uittreksel = JSON-object +
+minderjarige = JSON-object +
+registerkaart = JSON-object +
+aantekingen = JSON-object +
+Inhoud bevat:: {empty}
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
 [#Rb01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Rb01
 Berichtnaam:: Verhuizen PL van gemeente naar RNI
 Omschrijving:: Het bericht waarmee de gehele PL (inclusief historie) door de gemeente van vertrek naar de RNI gestuurd wordt.
@@ -3636,7 +3825,7 @@ herhaling = 1 positie +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
 --
@@ -3648,7 +3837,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Rf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Rf01
 Berichtnaam:: Fout: de ontvangen PL kan niet worden opgenomen
 Omschrijving:: Indien de RNI een PL ontvangt die niet kan worden opgenomen, volgt dit bericht onder vermelding van de foutreden die opname niet mogelijk maakt.
@@ -3662,7 +3851,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 O =::: bijhouden PL opgeschort wegens overlijden
 --
@@ -3673,7 +3862,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Rf31]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Rf31
 Berichtnaam:: Fout: de verwijsgegevens zijn niet correct
 Omschrijving:: Indien de gemeente van vertrek verwijsgegevens ontvangt die niet in overeenstemming zijn met de via het <<Rb01,Rb01>>-bericht verstuurde PL, wordt dit bericht verstuurd.
@@ -3690,7 +3879,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Rv01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Rv01
 Berichtnaam:: Verwijsgegevens
 Omschrijving:: Het bericht waarmee de verwijsgegevens door de RNI naar de gemeente van vertrek gestuurd worden.
@@ -3716,7 +3905,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Tb01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Tb01
 Berichtnaam:: Toevallige geboorte
 Omschrijving:: Indien een kind wordt geboren in een gemeente, waar het volgens de regels niet ingeschreven dient te worden, gaat dit bericht naar de gemeente waar de ouder uit wie het kind is geboren als ingezetene is ingeschreven.
@@ -3731,7 +3920,7 @@ herhaling = 1 positie +
 gezochte persoon = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 1 =::: Ouder1
 2 =::: Ouder2
 --
@@ -3791,7 +3980,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Tb02]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Tb02
 Berichtnaam:: Toevallige gebeurtenis
 Omschrijving:: Indien een akte is opgemaakt, dan wel een latere vermelding is geplaatst op een akte, in een andere gemeente dan waar de hoofdpersoon als ingezetene is ingeschreven, wordt dit bericht verstuurd naar de gemeente van inschrijving van de hoofdpersoon. Indien de opgemaakte akte een overlijden betreft en de overledene is als niet-ingezetene ingeschreven, wordt dit bericht verstuurd aan de RNI.
@@ -3961,7 +4150,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Tf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Tf01
 Berichtnaam:: Fout: persoon niet in te schrijven
 Omschrijving:: Indien de persoon niet in te schrijven is, gaat dit bericht terug naar de gemeente van "toevallige geboorte".
@@ -3975,7 +4164,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: persoon is actueel ingeschreven
 B =::: PL ouder is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 E =::: bijhouden PL ouder opgeschort wegens emigratie ouder
@@ -3994,7 +4183,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Tf11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Tf11
 Berichtnaam:: Fout: de verwijsgegevens zijn niet correct
 Omschrijving:: Dit bericht wordt verstuurd, indien de gemeente verwijsgegevens ontvangt van een persoon, die niet corresponderen met de eerder via het <<Tb01,Tb01>>-bericht verstuurde gegevens.
@@ -4011,7 +4200,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Tf21]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Tf21
 Berichtnaam:: Fout: gebeurtenisgegevens niet te verwerken
 Omschrijving:: Indien de gemeente van inschrijving of de RNI niet in staat is de gegevens betreffende de gebeurtenis te verwerken, volgt dit bericht onder vermelding van de foutreden die verwerking niet mogelijk maakt.
@@ -4025,7 +4214,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 B =::: PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 G =::: persoon komt niet voor
 N =::: de gegevens van het rechtsfeit kunnen of mogen niet worden verwerkt
@@ -4044,7 +4233,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Tv01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Tv01
 Berichtnaam:: Verwijsgegevens
 Omschrijving:: Het bericht waarmee de verwijsgegevens door de gemeente van eerste inschrijving naar de gemeente van "toevallige geboorte" gestuurd worden.
@@ -4071,7 +4260,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Wa01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Wa01
 Berichtnaam:: Wijziging A‑nummer
 Omschrijving:: Indien het A‑nummer wijzigt, wordt dit bericht verstuurd aan de gemeente dan wel de RNI met verwijsgegevens.
@@ -4095,7 +4284,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Wf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Wf01
 Berichtnaam:: Fout: A‑nummerwijziging niet te verwerken
 Omschrijving:: Indien de gemeente dan wel de RNI een wijziging in het A‑nummer ontvangt die niet te verwerken is, wordt dit bericht verstuurd.
@@ -4109,7 +4298,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: persoon is actueel ingeschreven
 G =::: persoon komt niet voor in verwijsgegevens
 --
@@ -4134,6 +4323,7 @@ De in de berichten voorkomende foutredenen en statusmeldingen zijn in de onderst
 |B |<<If41,If41>> |PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 |B |<<Jf01,Jf01>> |PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 |B |<<Of11,Of11>> |PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
+|B |<<Of21,Of21>> |PL is geblokkeerd i.v.m. verhuizing 
 |B |<<Tf01,Tf01>> |PL ouder is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 |B |<<Tf21,Tf21>> |PL is geblokkeerd i.v.m. verhuizing naar gemeente "code"
 3+|
@@ -4147,6 +4337,7 @@ De in de berichten voorkomende foutredenen en statusmeldingen zijn in de onderst
 |G |<<Jf01,Jf01>> |Persoon komt niet voor
 |G |<<Lf01,Lf01>> |Persoon komt niet voor
 |G |<<Of11,Of11>> |Persoon niet gevonden
+|G |<<Of21,Of21>> |Persoon niet gevonden
 |G |<<Tf01,Tf01>> |Ouder komt niet voor
 |G |<<Tf21,Tf21>> |Persoon komt niet voor
 |G |<<Wf01,Wf01>> |Persoon komt niet voor in verwijsgegevens
@@ -4168,11 +4359,13 @@ De in de berichten voorkomende foutredenen en statusmeldingen zijn in de onderst
 |O |<<Tf21,Tf21>> |Bijhouden PL opgeschort wegens overlijden
 3+|
 |R |<<Jb01,Jb01>> |Bijhouden PL opgeschort wegens aanleg in de RNI op "datum"
+|R |<<Of21,Of21>> |Geen gemeente van inschrijving gevonden waar de persoon stond ingeschreven voordat de persoonslijst werd opgeschort 
 3+|
 |U |<<If01,If01>> |Eenduidige identificatie niet gelukt
 |U |<<Jf01,Jf01>> |Eenduidige identificatie niet gelukt
 |U |<<Lf01,Lf01>> |Eenduidige identificatie niet gelukt
 |U |<<Of11,Of11>> |Eenduidige identificatie niet gelukt
+|U |<<Of21,Of21>> |Eenduidige identificatie niet gelukt
 |U |<<Tf01,Tf01>> |Eenduidige identificatie niet gelukt
 |U |<<Tf21,Tf21>> |Eenduidige identificatie niet gelukt
 3+|
@@ -4286,10 +4479,15 @@ In het overzicht hierna zijn de berichtencycli gegroepeerd uitgaande van de betr
 * <<_brp_api_verblijfplaatshistorie,5.3.14>>
 
 |BRP API - Verblijfplaatshistorie
+|
+
+* <<_brp_api_gebeurtenissen,5.3.15>>
+
+|BRP API - Gebeurtenissen
 2+|API's in verband met het opvragen van het protocolleringsoverzicht door MijnOverheid:
 |
 
-* <<_brp_protocolleringsoverzicht_api,5.3.15>>
+* <<_brp_protocolleringsoverzicht_api,5.3.16>>
 
 |BRP Protocolleringsoverzicht API
 |===
@@ -4653,7 +4851,7 @@ image::image56.svg[width=566,height=243]
 
 De Ad hoc webservice zorgt ervoor dat een afnemer gegevens kan opvragen van een ingezetene of niet-ingezetene. Het is een synchrone webservice die voldoet aan de WSDL die op de website van RvIG is gepubliceerd.
 
-De Ad hoc webservice kent twee varianten: de ad hoc vraag en de ad hoc adresvraag (het element ++<++indicatieAdresvraag++>++ in de vraag is "0" resp. "1"). Met een ad hoc vraag kunnen gegevens worden opgevraagd van personen die voldoen aan de zoekcriteria. Daarin dient dan ook een persoonsidentificatie te worden opgenomen. Met een ad hoc adresvraag kunnen gegevens worden opgevraagd van personen die een bepaald adres gebruiken als brief- of woonadres, of van personen die een adres gebruiken als tijdelijk verblijfsadres. Dat adres kan zowel met een persoonsidentificatie als met een adresidentificatie worden opgegeven. Bij een persoonsidentificatie worden dan gegevens verstrekt van alle personen die hetzelfde adres gebruiken als brief- of woonadres als de opgegeven persoon, of als de gezochte persoon het adres gebruikt als tijdelijk verblijfsadres, alle personen die datzelfde adres ook gebruiken als tijdelijk verblijfsadres. Het zoeken naar de gebruikers van een adres gebeurt dan ook in twee stappen: in de eerste stap (de tussenstap) worden alle PL'en gezocht die voldoen aan de opgegeven zoekcriteria, om vervolgens de adressen te bepalen waar die personen zijn ingeschreven. In de tweede stap worden vervolgens alle PL'en gezocht van alle andere personen die op de gevonden adressen zijn ingeschreven. Om alle gebruikers van een adres te achterhalen, is het nodig om twee adresvragen te stellen: één keer om alle gebruikers van het adres als brief- of woonadres op te vragen, en één keer om alle gebruikers van het adres als tijdelijk verblijfsadres op te vragen.
+De Ad hoc webservice kent twee varianten: de ad hoc vraag en de ad hoc adresvraag (het element <indicatieAdresvraag> in de vraag is "0" resp. "1"). Met een ad hoc vraag kunnen gegevens worden opgevraagd van personen die voldoen aan de zoekcriteria. Daarin dient dan ook een persoonsidentificatie te worden opgenomen. Met een ad hoc adresvraag kunnen gegevens worden opgevraagd van personen die een bepaald adres gebruiken als brief- of woonadres, of van personen die een adres gebruiken als tijdelijk verblijfsadres. Dat adres kan zowel met een persoonsidentificatie als met een adresidentificatie worden opgegeven. Bij een persoonsidentificatie worden dan gegevens verstrekt van alle personen die hetzelfde adres gebruiken als brief- of woonadres als de opgegeven persoon, of als de gezochte persoon het adres gebruikt als tijdelijk verblijfsadres, alle personen die datzelfde adres ook gebruiken als tijdelijk verblijfsadres. Het zoeken naar de gebruikers van een adres gebeurt dan ook in twee stappen: in de eerste stap (de tussenstap) worden alle PL'en gezocht die voldoen aan de opgegeven zoekcriteria, om vervolgens de adressen te bepalen waar die personen zijn ingeschreven. In de tweede stap worden vervolgens alle PL'en gezocht van alle andere personen die op de gevonden adressen zijn ingeschreven. Om alle gebruikers van een adres te achterhalen, is het nodig om twee adresvragen te stellen: één keer om alle gebruikers van het adres als brief- of woonadres op te vragen, en één keer om alle gebruikers van het adres als tijdelijk verblijfsadres op te vragen.
 
 ===== Input
 
@@ -4665,17 +4863,17 @@ Dit element heeft twee mogelijke waarden: "0" of "1". De waarde "0" betekent dat
 
 ====== indicatieZoekenInHistorie
 
-Dit element heeft twee mogelijke waarden: "0" of "1". De waarde "0" betekent dat gezocht wordt in actuele categorieën. Als ++<++indicatieZoekenInHistorie++>++ met 1 is gevuld, wordt ook in de historische categorieën gezocht.
+Dit element heeft twee mogelijke waarden: "0" of "1". De waarde "0" betekent dat gezocht wordt in actuele categorieën. Als <indicatieZoekenInHistorie> met 1 is gevuld, wordt ook in de historische categorieën gezocht.
 
-Voor het zoeken in historie geldt voor de afnemer dezelfde autorisatie als voor de actuele gegevens. De autorisatie voor de historische rubrieken uit de autorisatietabelregel is bij het zoeken niet van toepassing (wel bij de opgevraagde rubrieken). Bij een ad hoc adresvraag met adresidentificatie wordt de parameter ++<++indicatieZoekenInHistorie++>++ genegeerd (de waarde moet wel in het waardebereik liggen). Deze parameter is dan niet van toepassing: alleen personen die actueel op het adres zijn ingeschreven worden geselecteerd.
+Voor het zoeken in historie geldt voor de afnemer dezelfde autorisatie als voor de actuele gegevens. De autorisatie voor de historische rubrieken uit de autorisatietabelregel is bij het zoeken niet van toepassing (wel bij de opgevraagde rubrieken). Bij een ad hoc adresvraag met adresidentificatie wordt de parameter <indicatieZoekenInHistorie> genegeerd (de waarde moet wel in het waardebereik liggen). Deze parameter is dan niet van toepassing: alleen personen die actueel op het adres zijn ingeschreven worden geselecteerd.
 
 ====== masker
 
-Het element ++<++masker++>++ bevat de opsomming (telkens binnen een element ++<++item++>++) van de gevraagde rubrieken van de persoonslijst.
+Het element <masker> bevat de opsomming (telkens binnen een element <item>) van de gevraagde rubrieken van de persoonslijst.
 
 ====== parameters
 
-Het element ++<++parameters++>++ bevat de opsomming (telkens binnen een element ++<++item++>++) van de zoekcriteria. Elk zoekcriterium bestaat uit een ++<++rubrieknummer++>++ en een ++<++zoekwaarde++>++. De zoekcriteria werken als een logische 'and': aan alle zoekcriteria moet worden voldaan. Het feit dat een bepaald gegeven niet mag voorkomen, wordt aangegeven door het opnemen van een leeg element ++<++zoekwaarde++>++ in de vraag. Historische categorieën waarin rubriek 84.10 (Indicatie onjuist dan wel strijdigheid met de openbare orde) voorkomt, worden bij het zoeken genegeerd.
+Het element <parameters> bevat de opsomming (telkens binnen een element <item>) van de zoekcriteria. Elk zoekcriterium bestaat uit een <rubrieknummer> en een <zoekwaarde>. De zoekcriteria werken als een logische 'and': aan alle zoekcriteria moet worden voldaan. Het feit dat een bepaald gegeven niet mag voorkomen, wordt aangegeven door het opnemen van een leeg element <zoekwaarde> in de vraag. Historische categorieën waarin rubriek 84.10 (Indicatie onjuist dan wel strijdigheid met de openbare orde) voorkomt, worden bij het zoeken genegeerd.
 
 ====== Persoonsidentificatie (ad hoc vraag en ad hoc adresvraag)
 
@@ -4722,9 +4920,9 @@ Bij adresidentificatie kunnen wel zoekcriteria in de parameters worden opgenomen
 
 ===== Controles
 
-Bij een ad hoc vraag (++<++indicatieAdresVraag++>++ heeft waarde "0") voert BRP-V de controles uit die zijn beschreven in <<_toelichting_15>>; deze zijn dan van overeenkomstige toepassing.
+Bij een ad hoc vraag (<indicatieAdresVraag> heeft waarde "0") voert BRP-V de controles uit die zijn beschreven in <<_toelichting_15>>; deze zijn dan van overeenkomstige toepassing.
 
-Bij een ad hoc adresvraag (++<++indicatieAdresVraag++>++ heeft waarde "1") wijken de controles die BRP-V uitvoert, enigszins af van die welke worden uitgevoerd na ontvangst van een <<Xq01,Xq01>>-bericht. BRP-V controleert dan:
+Bij een ad hoc adresvraag (<indicatieAdresVraag> heeft waarde "1") wijken de controles die BRP-V uitvoert, enigszins af van die welke worden uitgevoerd na ontvangst van een <<Xq01,Xq01>>-bericht. BRP-V controleert dan:
 
 * of de afnemer is geautoriseerd voor het stellen van ad hoc adresvragen;
 * of de afnemer is geautoriseerd voor de ad hoc gegevensverstrekking van de gegevens die de afnemer gebruikt in de parameters;
@@ -4756,20 +4954,20 @@ Als antwoord op de ad hoc (adres)vraag wordt er één of meer persoonslijsten te
 
 ====== Persoonslijsten
 
-De gevonden gegevens worden in een geneste structuur binnen het element ++<++persoonslijsten++>++ teruggestuurd. Als er voor een gevonden PL geen enkele rubriek verstrekt kan worden, dan wordt voor die PL een leeg ++<++item++>++ binnen ++<++persoonslijsten++>++ opgenomen in het antwoord.
+De gevonden gegevens worden in een geneste structuur binnen het element <persoonslijsten> teruggestuurd. Als er voor een gevonden PL geen enkele rubriek verstrekt kan worden, dan wordt voor die PL een leeg <item> binnen <persoonslijsten> opgenomen in het antwoord.
 
-Het element ++<++persoonslijsten++>++ komt niet voor als er in het antwoord geen persoonsgegevens worden verstrekt.
+Het element <persoonslijsten> komt niet voor als er in het antwoord geen persoonsgegevens worden verstrekt.
 
 ====== Resultaat
 
-Het element ++<++resultaat++>++ bevat de volgende gegevens: code, letter, omschrijving en referentie.
+Het element <resultaat> bevat de volgende gegevens: code, letter, omschrijving en referentie.
 
 [width="100%",cols="20%,80%",frame=none,grid=none]
 |===
-|++<++code++>++ |bevat een numerieke waarde voor het resultaat. Niet alle letter-code combinaties bij letter "X' corresponderen met de foutredenen in de bij ++<++letter++>++ genoemde berichtencycli.
-|++<++letter++>++ |bevat een letter, die, met uitzondering van de letters "A" en "T", correspondeert met een van de foutredenen die in het <<Hf01,Hf01>>- dan wel <<Xf01,Xf01>>-bericht kunnen voorkomen. Zie daarvoor de cyclusbeschrijvingen Ad hoc vraag, <<_ad_hoc_vragen_via_de_berichtendienst>> en Ad hoc adresvraag, <<_ad_hoc_adresvragen_via_de_berichtendienst>>.
-|++<++omschrijving++>++ |geeft een tekstuele omschrijving van het resultaat,
-|++<++referentie++>++ |bevat gegevens waarmee het bij onduidelijkheden en dergelijke mogelijk is om bij RvIG navraag te doen over het geautomatiseerde proces dat het sturen van het bericht tot gevolg had.
+|<code> |bevat een numerieke waarde voor het resultaat. Niet alle letter-code combinaties bij letter "X' corresponderen met de foutredenen in de bij <letter> genoemde berichtencycli.
+|<letter> |bevat een letter, die, met uitzondering van de letters "A" en "T", correspondeert met een van de foutredenen die in het <<Hf01,Hf01>>- dan wel <<Xf01,Xf01>>-bericht kunnen voorkomen. Zie daarvoor de cyclusbeschrijvingen Ad hoc vraag, <<_ad_hoc_vragen_via_de_berichtendienst>> en Ad hoc adresvraag, <<_ad_hoc_adresvragen_via_de_berichtendienst>>.
+|<omschrijving> |geeft een tekstuele omschrijving van het resultaat,
+|<referentie> |bevat gegevens waarmee het bij onduidelijkheden en dergelijke mogelijk is om bij RvIG navraag te doen over het geautomatiseerde proces dat het sturen van het bericht tot gevolg had.
 |===
 
 ====== Meeverstrekken
@@ -4804,7 +5002,7 @@ Het opnemen, wijzigen, corrigeren of verwijderen van gegevens van kinderen waarb
 [width="100%",cols="15%,85%",options="header",]
 |===
 |Foutcode |Conditie
-|A000 |++<++leeg++>++
+|A000 |<leeg>
 |G033 |Geen gegevens gevonden
 |H035 |Geen verstrekking vanwege indicatie geheim
 |P032 |Te veel zoekresultaten
@@ -4818,16 +5016,16 @@ Het opnemen, wijzigen, corrigeren of verwijderen van gegevens van kinderen waarb
 |X013 |Geen actuele autorisatietabelregel
 |X014 |Niet geautoriseerd voor ad hoc vragen
 |X015 |Niet adresvraagbevoegd
-|X017 |Geen autorisatie voor rubriek: ++<++rubrieknummer++>++
-|X018 |Niet toegestaan zoekcriterium gebruikt: ++<++rubrieknummer++>++
+|X017 |Geen autorisatie voor rubriek: <rubrieknummer>
+|X018 |Niet toegestaan zoekcriterium gebruikt: <rubrieknummer>
 |X019 |Geen correcte persoonsidentificatie
 |X020 |Geen correcte persoons- of adresidentificatie
-|X021 |Ongeldige waarde voor parameter ++<++xml-tag-naam++>++
-|X022 |Numeriek zoekcriterium ++<++rubrieknummer++>++ bevat geen numerieke waarde
-|X023 |Zoekcriterium ++<++rubrieknummer++>++ bevat ongeldig teken op positie ++<++x++>++
-|X024 |Dubbel rubrieknummer in zoekcriteria niet toegestaan: ++<++rubrieknummer++>++
-|X025 |Dubbel rubrieknummer in masker niet toegestaan: ++<++rubrieknummer++>++
-|X026 |Onjuiste lengte voor rubriek: ++<++rubrieknummer++>++=++<++waarde++>++
+|X021 |Ongeldige waarde voor parameter <xml-tag-naam>
+|X022 |Numeriek zoekcriterium <rubrieknummer> bevat geen numerieke waarde
+|X023 |Zoekcriterium <rubrieknummer> bevat ongeldig teken op positie <x>
+|X024 |Dubbel rubrieknummer in zoekcriteria niet toegestaan: <rubrieknummer>
+|X025 |Dubbel rubrieknummer in masker niet toegestaan: <rubrieknummer>
+|X026 |Onjuiste lengte voor rubriek: <rubrieknummer>=<waarde>
 |X027 |Niet geautoriseerd voor opvragen PL
 |X028 |Niet geautoriseerd voor opvragen afnemersindicaties
 |Z037 |Geen PL'en die aan de verstrekkingscondities voldoen
@@ -4880,7 +5078,7 @@ http://www.w3.org/2005/08/addressing/anonymous
 In het eerste bericht van een cylcus is het element leeg of niet aanwezig.
 |===
 
-%MessageID% is maximaal 12 karakters lang. BRP-V zelf gebruikt hier numerieke IDs. Een MessageID is een URN en begint altijd met urn:brp:spd:messageid:.MessageID is een verplicht element en is leeg in alle gevallen waarin geen ++<++gbabericht++>++ aanwezig is in het bericht.
+%MessageID% is maximaal 12 karakters lang. BRP-V zelf gebruikt hier numerieke IDs. Een MessageID is een URN en begint altijd met urn:brp:spd:messageid:.MessageID is een verplicht element en is leeg in alle gevallen waarin geen <gbabericht> aanwezig is in het bericht.
 
 De volgende paragrafen beschrijven per actie de betekenis en het gebruik van de in de WSDL-beschrijving opgenomen elementen.
 
@@ -4890,24 +5088,24 @@ Summarize Messages geeft het totaal aantal klaarstaande berichten terug. Deze ac
 
 ====== Het vraagbericht
 
-*++<++actie++>++* +
+*<actie>* +
 De actie bevat de waarde: SummarizeMessages.
 
 ====== Het antwoordbericht
 
-*++<++resultaatcode++>++* +
+*<resultaatcode>* +
 De resultaatcode bevat de waarde SummarizeResult bij het succesvol ophalen van het aantal berichten of een foutcode.
 
-*++<++toelichting++>++* +
+*<toelichting>* +
 Als de resultaatcode een foutcode bevat, dan wordt hier een toelichting op de foutcode opgenomen.
 
-*++<++details++>++* +
+*<details>* +
 Bij het succesvol ophalen van het aantal berichten bevat details een element code. Er is geen omschrijving.
 
-*++<++code++>++* +
+*<code>* +
 Code bevat het aantal BRP-berichten dat klaar staat ter verzending.
 
-*++<++referentie++>++* +
+*<referentie>* +
 Referentie bevat gegevens waarmee het bij onduidelijkheden en dergelijke mogelijk is om bij RvIG navraag te doen over het geautomatiseerde proces dat het sturen van het bericht tot gevolg had.
 
 ===== List Messages
@@ -4916,32 +5114,32 @@ Met deze actie kan een lijst van MessageID's worden opgevraagd van BRP-berichten
 
 ====== Het vraagbericht
 
-*++<++actie++>++* +
+*<actie>* +
 De actie bevat de waarde: ListMessages.
 
 ====== Het antwoordbericht
 
-*++<++resultaatcode++>++* +
+*<resultaatcode>* +
 De resultaatcode bevat de waarde:
 
 * ListMessagesResult bij het succesvol ophalen van de lijst MessageID's of
 * ListMessageConfirmation als er geen berichten gevonden worden of
 * een foutcode.
 
-*++<++toelichting++>++* +
+*<toelichting>* +
 Als de resultaatcode een foutcode bevat, dan wordt hier een toelichting op de foutcode opgenomen.
 
-*++<++details++>++* +
+*<details>* +
 Bij het succesvol ophalen van de lijst MessageID's bevat details een of meer elementen code. Er is geen omschrijving.
 
 Als er geen berichten gevonden zijn, is dit element afwezig.
 
-*++<++code++>++* +
+*<code>* +
 Code bevat het MessageID van een ter verzending klaarstaand bericht.
 
 Als er geen berichten gevonden zijn, is dit element afwezig.
 
-*++<++referentie++>++* +
+*<referentie>* +
 Referentie bevat gegevens waarmee het bij onduidelijkheden en dergelijke mogelijk is om bij RvIG navraag te doen over het geautomatiseerde proces dat het sturen van het bericht tot gevolg had.
 
 ===== Get Message
@@ -4950,30 +5148,30 @@ Met deze actie kan een enkel bericht opgehaald worden.
 
 ====== Het vraagbericht
 
-*++<++actie++>++* +
+*<actie>* +
 De actie bevat de waarde: GetMessage.
 
-*++<++berichtnummer++>++* +
+*<berichtnummer>* +
 Het berichtnummer bevat een MessageID dat via een actie List Messages is verkregen.
 
 ====== Het antwoordbericht
 
-*++<++resultaatcode++>++* +
+*<resultaatcode>* +
 De resultaatcode bevat de waarde:
 
 * GetMessagesResult bij het succesvol ophalen van een bericht of
 * GetMessageConfirmation als er geen bericht gevonden wordt of
 * een foutcode.
 
-*++<++toelichting++>++* +
+*<toelichting>* +
 Als de resultaatcode een foutcode bevat, dan wordt hier een toelichting op de foutcode opgenomen.
 
-*++<++gbabericht++>++* +
+*<gbabericht>* +
 Bevat het complete BRP-bericht. De codering is Teletex of UTF-8. Het BRP-bericht is opgebouwd zoals in <<_opbouw_van_de_berichtendienst_berichten>> en in <<_berichten>>, <<_berichten_2>> en <<_berichten_3>> is beschreven. Het <<Vb01,Vb01>>-bericht wordt niet via deze webservice ontvangen.
 
 Als er geen bericht gevonden wordt, is dit element afwezig.
 
-*++<++referentie++>++* +
+*<referentie>* +
 Referentie bevat gegevens waarmee het bij onduidelijkheden en dergelijke mogelijk is om bij RvIG navraag te doen over het geautomatiseerde proces dat het sturen van het bericht tot gevolg had.
 
 ===== Put Message
@@ -4982,27 +5180,27 @@ Met deze actie wordt een bericht naar BRP-V verstuurd. Het WS-Adressing element 
 
 *Het vraagbericht*
 
-*++<++gbabericht++>++* +
+*<gbabericht>* +
 Het te versturen BRP-bericht. De codering is Teletex of UTF-8. Het BRP-bericht is opgebouwd zoals in <<_opbouw_van_de_berichtendienst_berichten>> en in <<_berichten>>, <<_berichten_2>> en <<_berichten_3>> is beschreven. Het <<Vb01,Vb01>>-bericht wordt niet via deze webservice verstuurd.
 
-**++<++actie++>++ +
+**<actie> +
 **De actie bevat de waarde: PutMessage.
 
-**++<++berichtnummer++>++ +
+**<berichtnummer> +
 **Dit is verplicht om mee te geven en bevat altijd de waarde die overeenkomt met het berichtnummer van het te versturen BRP-bericht.
 
 *Het antwoordbericht*
 
-*++<++resultaatcode++>++* +
+*<resultaatcode>* +
 De resultaatcode bevat de waarde:
 
 * PutMessageConfirmation bij het succesvol plaatsen van een bericht of
 * een foutcode.
 
-*++<++toelichting++>++* +
+*<toelichting>* +
 Als de resultaatcode een foutcode bevat, dan wordt hier een toelichting op de foutcode opgenomen.
 
-*++<++referentie++>++* +
+*<referentie>* +
 Referentie bevat gegevens waarmee het bij onduidelijkheden en dergelijke mogelijk is om bij RvIG navraag te doen over het geautomatiseerde proces dat het sturen van het bericht tot gevolg had. Voor het versturen van vrije berichten (<<Vb01,Vb01>>/<<Vb02,Vb02>>) tussen partijen is een routeringsfunctie in BRP-V gerealiseerd. Deze is beschreven in <<_routering_vrij_bericht>> Routering vrij bericht.
 
 ===== Routering vrij bericht
@@ -5047,9 +5245,9 @@ Onderstaande tabel bevat de meldingen waarbij foutcodes meegegeven worden. Naast
 |X010 |Ongeldige combinatie gebruikersnaam / wachtwoord |Bij onjuiste credentials of ongeldig certificaat
 |X011 |Service is niet geactiveerd voor dit account |Controleren PL is alleen te gebruiken door gemeenten of de RNI. Behoort de vraagsteller niet tot deze groep, dan volgt deze foutmelding.
 |X012 |Wachtwoord verlopen |
-|X021 |Onbekende actie |Melding: ongeldige waarde voor parameter ++<++actie++>++
-|X021 |Mismatch tussen berichtnummer en berichtinhoud |Melding: ongeldige waarde voor parameter ++<++berichtnummer++>++
-|X021 |<<Lg01,Lg01>> bericht is niet valide |Melding: ongeldige waarde voor parameter ++<++gbabericht++>++
+|X021 |Onbekende actie |Melding: ongeldige waarde voor parameter <actie>
+|X021 |Mismatch tussen berichtnummer en berichtinhoud |Melding: ongeldige waarde voor parameter <berichtnummer>
+|X021 |<<Lg01,Lg01>> bericht is niet valide |Melding: ongeldige waarde voor parameter <gbabericht>
 |===
 
 ifdef::backend-pdf[<<<]
@@ -5061,11 +5259,11 @@ ifdef::backend-html5[''']
 
 De BRP Aantal bewoners API is een API in het kader van Experimentbesluit bijhouding BRP. Met deze API kan MijnOverheid het aantal bewoners van een adres opvragen op basis van het BSN van één van die bewoners.
 
-URI: ++{++basis++_++url}/adres/telling/aantalbewoners
+URI: {basis_url}/adres/telling/aantalbewoners
 
 Method: POST
 
-Voor de basis++_++url en de gedetailleerde functionele en technische specificaties van de BRP Aantal bewoners API, zie de Open API Specificaties op de website van RvIG.
+Voor de basis_url en de gedetailleerde functionele en technische specificaties van de BRP Aantal bewoners API, zie de Open API Specificaties op de website van RvIG.
 
 ===== Input
 
@@ -5133,7 +5331,7 @@ ifdef::backend-html5[''']
 
 De BRP API is een API in het kader van het Experimentbesluit dataminimalisatie BRP. Met dit endpoint in de API is het voor deelnemers aan het experiment mogelijk om de gegevens van bewoningen te raadplegen voor een bepaald adres in een op te geven periode of op een op te geven peildatum. Een bewoning is een combinatie van een adresseerbaar object en één of meer bewoners van dat object op een bepaalde datum of in een bepaalde periode.
 
-URI: ++{++basis++_++url}/bewoningen
+URI: {basis_url}/bewoningen
 
 Method: POST
 
@@ -5207,7 +5405,7 @@ ifdef::backend-html5[''']
 
 De BRP API is een API in het kader van het Experimentbesluit dataminimalisatie BRP. Met dit endpoint in de API is het voor deelnemers aan het experiment mogelijk om persoonsgegevens te raadplegen of te zoeken in de BRP-V.
 
-URI: ++{++basis++_++url}/personen
+URI: {basis_url}/personen
 
 Method: POST
 
@@ -5296,7 +5494,7 @@ Als de vraag afkomstig is van een gemeente, dan wordt de vraag beantwoord. Van d
 
 Als de vraag niet afkomstig is van een gemeente, dan wordt nog gecontroleerd:
 
-* Of de afnemer geautoriseerd is voor systematische verstrekking van gegevens (dus: of er een autorisatietabelregel voor de afnemer is met <<r359998,35.99.98>> Datum ingang =++<++ systeemdatum en <<r359999,35.99.99>> ++>++ systeemdatum of leeg);
+* Of de afnemer geautoriseerd is voor systematische verstrekking van gegevens (dus: of er een autorisatietabelregel voor de afnemer is met <<r359998,35.99.98>> Datum ingang =< systeemdatum en <<r359999,35.99.99>> > systeemdatum of leeg);
 * Of de afnemer geautoriseerd is voor het medium ad hoc (<<e9567,35.95.67>> Medium ad hoc = "N" of "A");
 * Of de afnemer geautoriseerd is voor de gegevens in de zoekcriteria (komen de met de zoekcriteria corresponderende rubrieken voor in <<e9560,35.95.60>> Rubrieknummer ad hoc?);
 * Of de afnemer geautoriseerd is voor de gevraagde gegevens (komen de rubrieken voor in <<e9560,35.95.60>> Rubrieknummer ad hoc?). Daarbij geldt:
@@ -5784,7 +5982,7 @@ ifdef::backend-html5[''']
 
 De BRP API is een API in het kader van het Experimentbesluit dataminimalisatie BRP. Met dit endpoint in de API is het voor gemeenten die deelnemen aan het experiment mogelijk om te zoeken naar reisdocumenten van een specifiek persoon, of om de gegevens van een specifiek reisdocument op te vragen.
 
-URI: ++{++basis++_++url}/reisdocumenten
+URI: {basis_url}/reisdocumenten
 
 Method: POST
 
@@ -5885,7 +6083,7 @@ ifdef::backend-html5[''']
 
 De BRP API is een API in het kader van het Experimentbesluit dataminimalisatie BRP. Met dit endpoint in de API is het voor deelnemers aan het experiment mogelijk om historische gegevens op te vragen over de verblijfplaats van een persoon op een op te geven peildatum of in een op te geven periode.
 
-URI: ++{++basis++_++url}/verblijfplaatshistorie
+URI: {basis_url}/verblijfplaatshistorie
 
 Method: POST
 
@@ -5918,7 +6116,7 @@ Als de vraag afkomstig is van een gemeente, dan wordt de vraag beantwoord. Van d
 
 Als de vraag niet afkomstig is van een gemeente, dan wordt nog gecontroleerd:
 
-* Of de afnemer geautoriseerd is voor systematische verstrekking van gegevens (dus: of er een autorisatietabelregel voor de afnemer is met <<r359998,35.99.98>> Datum ingang =++<++ systeemdatum en <<r359999,35.99.99>> ++>++ systeemdatum of leeg);
+* Of de afnemer geautoriseerd is voor systematische verstrekking van gegevens (dus: of er een autorisatietabelregel voor de afnemer is met <<r359998,35.99.98>> Datum ingang =< systeemdatum en <<r359999,35.99.99>> > systeemdatum of leeg);
 * Of de afnemer geautoriseerd is voor het medium ad hoc (<<e9567,35.95.67>> Medium ad hoc = "N" of "A");
 * Of de afnemer geautoriseerd is voor <<e0120,01.01.20>> Burgerservicenummer, <<e7010,07.70.10>> Indicatie geheim en <<eVP07,PX.VP.07>> Verblijfplaatshistorie (komen deze voor in <<e9560,35.95.60>> Rubrieknummer ad hoc?).
 
@@ -5954,13 +6152,344 @@ Verstrekking van persoonsgegevens via het endpoint /verblijfplaatshistorie in de
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
+==== BRP API - Gebeurtenissen
+
+===== Beschrijving
+
+De BRP API is een API in het kader van het Experimentbesluit dataminimalisatie BRP. In de BRP-V worden mutaties op een persoonslijst in de BRP vertaald naar gebeurtenissen. Gebruikers kunnen deze gebeurtenissen bevragen om hun processen en dienstverlening hierop te baseren. Zij kunnen zich abonneren op specifieke gebeurtenissen op de persoonslijsten die relevant zijn voor hun dienstverlening. Wanneer een gebeurtenis zich voordoet op een persoonslijst en een gebruiker heeft zich op dat type gebeurtenis geabonneerd, dan krijgt hij die gebeurtenis toegestuurd.
+
+Een gebruiker kan gebruik maken van verschillende taaksystemen, die elk hun eigen typen gebeurtenissen nodig hebben. Daarom kan een gebruiker één of meer abonnees registreren. Voor elke abonnee kan de gebruiker één of meer groepen van gebeurtenistypen registreren. 
+
+De BRP API Gebeurtenissen beschikt daarom over de volgende functies:
+
+* Registreer een abonnee van een gebruiker <<_post_basis_urlabonnees>>
+* Raadpleeg de abonnees van de gebruiker <<_get_basis_urlabonnees>>
+* Ongedaan maken van een bestaande abonneeregistratie, inclusief alle abonnementen van de abonnee <<_delete_basis_urlabonneesabonneenaam>>
+* Voeg een groep toe aan een geregistreerde abonnee <<_post_basis_urlabonneesabonneenaamgroepen>>
+* Raadpleeg de groepen van de abonnee <<_get_basis_urlabonneesabonneenaamgroepen>>
+* Verwijder een groep, inclusief alle abonnementen op de groep <<_delete_basis_urlabonneesabonneenaamgroepengroepnaam>>
+* Voeg een gebeurtenistype toe aan een groep van een abonnee <<_post_basis_urlabonneesabonneenaamgroepengroepnaamgebeurtenistypes>>
+* Raadpleeg de gebeurtenistypes in de groep
+<<_get_basis_urlabonneesabonneenaamgroepengroepnaamgebeurtenistypes>>
+* Verwijder een gebeurtenistype uit een groep <<_delete_basis_urlabonneesabonneenaamgroepengroepnaamgebeurtenistypesgebeurtenistype>>
+* Neem een abonnement voor een abonnee op een groep gebeurtenissen voor een bepaalde persoon of zeg een abonnement op <<_post_basis_urlabonneesabonneenaamabonnementen>>
+* Raadpleeg de abonnementen van een abonnee
+<<_get_basis_urlabonneesabonneenaamabonnementen>>
+* Haal gebeurtenissen op voor een abonnee
+<<_get_basis_urlabonneesabonneenaamgebeurtenissen>>
+
+De volgende gebeurtenistypen worden ondersteund:
+
+* nl.brp.overleden
+* nl.brp.verhuisd.intergemeentelijk
+* nl.brp.verhuisd.naar-buitenland
+
+Voor gedetailleerde functionele en technische specificaties van de BRP API Gebeurtenissen, zie de website van RvIG.
+
+===== POST {basis_url}/abonnees
+
+Met dit endpoint is het mogelijk om een nieuwe abonnee te registreren.
+
+URI: {basis_url}/abonnees
+
+Method: POST
+
+====== Input
+
+De input is een JSON-object waarin de volgende elementen kunnen voorkomen.
+[.center,width="99%" ,cols="35%,10%,12%,42%a",options="header",]
+|===
+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in BRP-V
+|naam |string |ja |De naam van de abonnee. Moet voldoen aan de volgende criteria:
+
+* bevat alleen kleine letters (a-z), cijfers (0-9) en koppeltekens (-)
+* bevat geen dubbele koppeltekens achter elkaar (--)
+* bevat minimaal 2 en maximaal 64 tekens
+* begint en eindigt niet met een koppelteken (-)
+|===
+
+====== Output
+
+Bij een succesvolle registratie bestaat de output uitsluitend uit een HTTP respons code 201. Er wordt geen JSON-object meegestuurd. 
+
+===== GET {basis_url}/abonnees
+
+Met dit endpoint is het mogelijk om een lijst van alle abonnees van de gebruiker op te halen.
+
+URI: {basis_url}/abonnees
+
+Method: GET
+
+====== Input
+
+Er hoeft geen input JSON te worden meegeleverd in het request.
+
+====== Output
+
+De output is een JSON-object met de abonnees van de gebruiker.
+
+[width="100%",cols="3%,3%,34%,10%,50%",options="header",]
+|===
+3+|Element naam |Type |Mogelijke waarden 
+3+|abonnees |array of objects |Lijst van abonnees van de gebruiker.
+| 2+|naam |string |De naam van de abonnee, uniek voor een gebruiker
+|===
+
+===== DELETE {basis_url}/abonnees/{abonneeNaam}
+
+Met dit endpoint is het mogelijk om een bestaande abonnee, inclusief alle abonnementen van de abonnee, te verwijderen.
+
+URI: {basis_url}/abonnees/{abonneeNaam}
+
+Method: DELETE
+
+Waarin {abonneeNaam} de naam van de abonnee is.
+
+====== Input
+
+Naast de path parameter abonneeNaam is er geen andere input om mee te geven.
+
+====== Output
+
+Bij een succesvolle registratie bestaat de output uitsluitend uit een HTTP respons code 204. Er wordt geen JSON-object meegestuurd.
+
+===== POST {basis_url}/abonnees/{abonneeNaam}/groepen
+
+Met dit endpoint is het mogelijk om een groep toe te voegen aan een geregistreerde abonnee.
+
+URI: {basis_url}/abonnees/{abonneeNaam}/groepen 
+
+Method: POST
+
+Waarin {abonneeNaam} de naam van de abonnee is.
+
+====== Input
+
+[.center,width="99%",cols="35%,10%,12%,42%a",options="header",]
+|===
+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in BRP-V
+|naam |string |ja |De naam van de abonnee. Moet voldoen aan de volgende criteria:
+
+* bevat alleen kleine letters (a-z), cijfers (0-9) en koppeltekens (-)
+* bevat geen dubbele koppeltekens achter elkaar (--)
+* bevat minimaal 2 en maximaal 64 tekens
+* begint en eindigt niet met een koppelteken (-)
+|===
+
+====== Output
+
+Bij een succesvolle registratie bestaat de output uitsluitend uit een HTTP respons code 201. Er wordt geen JSON-object meegestuurd.
+
+===== GET {basis_url}/abonnees/{abonneeNaam}/groepen
+
+Met dit endpoint is het mogelijk om de groepen van een abonnee te raadplegen.
+
+URI: {basis_url}/abonnees/{abonneeNaam}/groepen
+
+Method: GET
+
+Waarin {abonneeNaam} de naam van de abonnee is.
+
+====== Input
+
+Naast de path parameter abonneeNaam is er geen andere input om mee te geven.
+
+====== Output
+
+Bij een succesvolle raadpleging bestaat de output uit een HTTP respons code 200 en een JSON-object met daarin de volgende elementen:
+[width="100%",cols="3%,3%,34%,10%,50%",options="header",]
+|===
+3+|Element naam |Type |Mogelijke waarden 
+3+|groepen |array of objects |Lijst van groepen van de abonnee.
+| 2+|naam |string |De naam van de groep
+|===
+
+===== DELETE {basis_url}/abonnees/{abonneenaam}/groepen/{groepNaam}
+
+Met dit endpoint is het mogelijk om een groep, inclusief alle abonnementen op die groep, te verwijderen.
+
+URI: {basis_url}/abonnees/{abonneeNaam}/groepen/{groepNaam} 
+
+Method: DELETE
+
+Waarin {abonneeNaam} de naam van de abonnee is en {groepNaam} de naam van de te verwijderen groep.
+
+====== Input
+
+Naast de path parameters abonneeNaam en groepNaam is er geen andere input om mee te geven.
+
+====== Output
+
+Bij een succesvolle verwijdering bestaat de output uitsluitend uit een HTTP respons code 204. Er wordt geen JSON-object meegestuurd.
+
+===== POST {basis_url}/abonnees/{abonneeNaam}/groepen/{groepNaam}/gebeurtenistypes
+
+Met dit endpoint is het mogelijk om een gebeurtenistype toe te voegen aan een groep van een abonnee.Dit betekent dat het gebeurtenistype ook wordt toegevoegd aan alle bestaande abonnementen op de groep.
+
+URI: {basis_url}/abonnees/{abonneeNaam}/groepen/{groepNaam}/gebeurtenistypes 
+
+Method: POST
+
+Waarin {abonneeNaam} de naam van de abonnee is en {groepNaam} de naam van de groep.
+
+====== Input
+
+De input is een JSON-object waarin de volgende elementen kunnen voorkomen.
+[.center,width="99%" ,cols="35%,10%,12%,42%a",options="header",]
+|===
+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in BRP-V
+|gebeurtenistype |string |ja |Eén van de gebeurtenistypen die zijn opgesomd in <<_beschrijving_17>>.
+|===
+
+====== Output
+
+Bij een succesvolle registratie bestaat de output uitsluitend uit een HTTP respons code 201. Er wordt geen JSON-object meegestuurd.
+
+===== GET {basis_url}/abonnees/{abonneeNaam}/groepen/{groepNaam}/gebeurtenistypes
+
+Met dit endpoint is het mogelijk om alle gebeurtenistypen in een groep te raadplegen.
+
+URI: {basis_url}/abonnees/{abonneeNaam}/groepen/{groepNaam}/gebeurtenistypes
+
+Method: GET
+
+Waarin {abonneeNaam} de naam van de abonnee is en {groepNaam} de naam van de groep.
+
+====== Input
+
+Naast de path parameters abonneeNaam en groepNaam is er geen andere input om mee te geven.
+
+====== Output
+
+Bij een succesvolle raadpleging bestaat de output uit een HTTP respons code 200 en een JSON-object met daarin de volgende elementen.
+
+[width="100%",cols="3%,3%,34%,10%,50%",options="header",]
+|===
+3+|Element naam |Type |Mogelijke waarden 
+3+|gebeurtenistypes |array of strings |Lijst met de gebeurtenistypen die zijn opgenomen in de groep. Mogelijke waarden zijn zoals opgesomd in <<_beschrijving_17>>.
+|===
+
+===== DELETE {basis_url}/abonnees/{abonneeNaam}/groepen/{groepNaam}/gebeurtenistypes/{gebeurtenistype}
+
+Met dit endpoint is het mogelijk om een gebeurtenistype te verwijderen uit een groep.
+
+URI: {basis_url}/abonnees/{abonneeNaam}/groepen/{groepNaam}/gebeurtenistypes/{gebeurtenistype}
+
+Method: DELETE
+
+Waarin {abonneeNaam} de naam van de abonnee is, {groepNaam} de naam van de groep en {gebeurtenistype} het type van de gebeurtenis dat moet worden verwijderd.
+
+====== Input
+
+Naast de path parameters abonneeNaam, groepNaam en gebeurtenistype is er geen andere input om mee te geven.
+
+====== Output
+
+Bij een succesvolle verwijdering bestaat de output uitsluitend uit een HTTP respons code 204. Er wordt geen JSON-object meegestuurd.
+
+===== POST {basis_url}/abonnees/{abonneeNaam}/abonnementen
+
+Met dit endpoint is het mogelijk om een abonnement te nemen of een abonnement op te zeggen.
+
+URI: {basis_url} /abonnees/{abonneeNaam}/abonnementen
+
+Method: POST
+
+Waarin {abonneeNaam} de naam van de abonnee is.
+
+[.center,width="99%" ,cols="35%,10%,12%,42%a",options="header",]
+|===
+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in BRP-V
+|type |string |ja |“AbonneerPersoonOpGroep” / “ZegOpAbonnementVanPersoonOpGroep”
+|groep |string |ja |De groep waarop de abonnee de persoon wil abonneren of het abonnement op wil zeggen.
+|burgerservicenummer |string |ja |Het burgerservicenummer (BSN) van de persoon waarvoor de abonnee gebeurtenissen wil ontvangen of het abonnement op wil zeggen.
+|===
+
+====== Output
+
+Bij een succesvolle plaatsing van een abonnement bestaat de output uitsluitend uit een HTTP respons code 201. Bij een succesvolle beëindiging van een abonnement is dat respons code 204. Er wordt geen JSON-object meegestuurd.
+
+===== GET {basis_url}/abonnees/{abonneeNaam}/abonnementen
+
+Met dit endpoint  is het mogelijk om de lijst van abonnementen van een abonnee te raadplegen.
+
+URI: {basis_url}abonnees/{abonneeNaam}/abonnementen
+
+Method: GET
+
+Waarin {abonneeNaam} de naam van de abonnee is.
+
+====== Input
+
+Naast de path parameter abonneeNaam kunnen de volgende twee query parameters worden meegegeven.
+
+[.center,width="99%" ,cols="35%,10%,12%,42%a",options="header",]
+|===
+|Element naam |Type |Verplicht? |Mogelijke waarden / corresponderende rubriek in BRP-V
+|cursor |string (uuid) |ja |Gebruik dit voor paginering. Vul hier de id van het laatst ontvangen abonnement op om de hieropvolgende abonnementen te ontvangen.
+|limit |string |ja |Geef hier het maximaal aantal abonnementen op dat je per request wilt ontvangen. De minimale waarde is 1 en de maximale 10. Als de parameter ontbreekt wordt de maximale waarde gebruikt.
+|===
+
+====== Output
+
+Bij een succesvolle raadpleging bestaat de output uit een HTTP respons code 200 en een JSON-object met daarin de volgende elementen.
+[width="100%",cols="3%,3%,34%,10%,50%",options="header",]
+|===
+3+|Element naam |Type |Mogelijke waarden 
+3+|abonnementen |array of objects |Lijst van abonnementen van de abonnee.
+| 2+|id |string |Unieke identifier van het abonnement.
+| 2+|groep |string |De groep met gebeurtenistypes waarop de abonnee een abonnement heeft voor de persoon.
+| 2+|burgerservicenummer |string |Het burgerservicenummer (BSN) van de persoon waarvoor de abonnee een abonnement heeft.
+|===
+
+===== GET {basis_url}/abonnees/{abonneeNaam}/gebeurtenissen
+
+Met dit endpoint is het mogelijk om (ongelezen) gebeurtenissen op te vragen.
+
+URI: {basis_url}/abonnees/{abonneeNaam}/gebeurtenissen
+
+Method: GET
+
+Waarin {abonneeNaam} de naam van de abonnee is.
+
+====== Input
+
+Naast de path parameter abonneeNaam is er geen andere input om mee te geven.
+
+====== Output
+
+[width="100%",cols="3%,3%,34%,10%,50%",options="header",]
+|===
+3+|Element naam |Type |Mogelijke waarden 
+3+|gebeurtenissen |array of objects |Lijst van abonnementen van de abonnee.
+| 2+|id |string |Een unieke code, tekst of nummer die specifiek bedoeld is om de specifieke gebeurtenis te herkennen
+| 2+|source  |string |Het geeft aan welk systeem, welke service of welke applicatie de gebeurtenis heeft veroorzaakt.
+| 2+|specversion |string |Het definieert welke versie van de CloudEvents-architectuur wordt gebruikt
+| 2+|type |string |Type gebeurtenis
+| 2+|data |object |Zie onderstaande tabel
+|===
+
+De inhoud van het element data hangt af van de waarde van type:
+[width="100%",cols="50%,50%",options="header",]
+|===
+|type |data
+|nl.brp.overleden |<<eOV01,GX.OV.01>> Overleden
+|nl.brp.verhuisd.intergemeentelijk |<<eVH01,GX.VH.01>> Verhuisd intergemeentelijk 
+|nl.brp.verhuisd.naar-buitenland |<<eVH02,GX.VH.02>> Verhuisd naar het buitenland 
+|===
+
+====== Protocollering
+
+Wanneer een gebruiker een gebeurtenis opvraagt, wordt de verstrekking van die gebeurtenis geprotocolleerd, alsmede de gegevens die in de data van die gebeurtenis zijn verstrekt. Bij de gebeurtenis Overleden is dat dus <<eOV01,GX.OV.01>> Overleden en de datum van overlijden: <<e0810,06.08.10>> Datum overlijden.
+
+
 ==== BRP Protocolleringsoverzicht API
 
 ===== Beschrijving
 
 De BRP protocolleringsoverzicht API is een API van de POAM, die uitsluitend is te gebruiken door MijnOverheid en een protocolleringsoverzicht over een bepaalde periode voor een bepaald BSN opvraagt via de webservice van de POM en deze vervolgens aan de burger verstrekt via de MijnOverheid Berichtenbox.
 
-URI: ++{++basis++_++url}/protocolleringsoverzicht
+URI: {basis_url}/protocolleringsoverzicht
 
 Method: POST
 
@@ -6048,7 +6577,7 @@ ifdef::backend-html5[''']
 ===== Beschrijving van de BRP-berichten
 
 [#Af01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Af01
 Berichtnaam:: Fout: plaatsen afnemersindicatie op persoonslijst onmogelijk
 Omschrijving:: Indien een afnemer een afnemersindicatie wil plaatsen terwijl dat niet mogelijk is, wordt dit bericht verstuurd.
@@ -6062,7 +6591,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 G =::: persoon komt niet voor
 H =::: betrokkene heeft om geheimhouding verzocht
 I =::: reeds een afnemersindicatie geplaatst bij deze persoon
@@ -6079,7 +6608,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Af11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Af11
 Berichtnaam:: Fout: verwijderen afnemersindicatie van persoonslijst onmogelijk
 Omschrijving:: Dit bericht wordt verstuurd, wanneer een afnemer een afnemers­indicatie probeert te verwijderen terwijl dat niet mogelijk is.
@@ -6093,7 +6622,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 G =::: persoon komt niet voor
 H =::: betrokkene heeft om geheimhouding verzocht
 I =::: geen afnemersindicatie geplaatst bij deze persoon
@@ -6108,7 +6637,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ag01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ag01
 Berichtnaam:: Gegevensverstrekking als gevolg van ad hoc plaatsing afnemers­indicatie op persoonslijst
 Omschrijving:: Dit bericht wordt verstuurd als een afnemer een afnemersindicatie heeft geplaatst bij een persoon. Het bevat alle gegevens van de persoon, waarvoor de afnemer bij spontane gegevensverstrekking geautoriseerd is.
@@ -6122,7 +6651,7 @@ berichtnummer = 4 posities +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
@@ -6139,7 +6668,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ag11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ag11
 Berichtnaam:: Vulbericht
 Omschrijving:: Dit bericht wordt verstuurd als voor een afnemer een afnemersindicatie is geplaatst bij een persoon. Het bevat alle gegevens van die persoon, waarvoor de afnemer bij spontane gegevensverstrekking geautoriseerd is.
@@ -6153,7 +6682,7 @@ berichtnummer = 4 posities +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
@@ -6170,7 +6699,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ag21]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ag21
 Berichtnaam:: Conditionele gegevensverstrekking
 Omschrijving:: Dit bericht wordt verstuurd als op een PL één of meer sleutelrubrieken van een afnemer wijzigen, de PL vervolgens aan de voorwaardenregel spontaan van de afnemer voldoet en de afnemer geautoriseerd is voor het ontvangen van conditionele verstrekkingen.
@@ -6184,7 +6713,7 @@ berichtnummer = 4 posities +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
@@ -6199,7 +6728,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ag31]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ag31
 Berichtnaam:: Foutherstelbericht
 Omschrijving:: Dit bericht wordt verstuurd als door een opgetreden fout een <<Ag01,Ag01>>-, <<Ag11,Ag11>>-, <<Ag21,Ag21>>-, <<Gv01,Gv01>>- of <<Gv02,Gv02>>-bericht niet of niet correct is verstuurd.
@@ -6213,7 +6742,7 @@ berichtnummer = 4 posities +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
@@ -6228,7 +6757,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ap01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ap01
 Berichtnaam:: Plaatsen afnemersindicatie op persoonslijst
 Omschrijving:: Het bericht van de afnemer aan BRP-V, waarbij de afnemer aangeeft geïnteresseerd te zijn in een gespecificeerde persoon.
@@ -6246,7 +6775,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Av01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Av01
 Berichtnaam:: Verwijderen afnemersindicatie van persoonslijst
 Omschrijving:: Het bericht van de afnemer aan BRP-V, waarbij de afnemer aangeeft niet langer geïnteresseerd te zijn in een gespecificeerde persoon.
@@ -6264,7 +6793,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Gv01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Gv01
 Berichtnaam:: Spontane mutatie
 Omschrijving:: Kennisgeving van het feit dat er een rubriek, waarvoor de betrokken afnemer bij spontane gegevensverstrekking geautoriseerd is, gewijzigd is bij een persoon waar de afnemer een afnemersindicatie heeft staan.
@@ -6288,7 +6817,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Gv02]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Gv02
 Berichtnaam:: Spontane mutatie: infrastructurele wijziging
 Omschrijving:: Kennisgeving van het feit dat er een rubriek, waarvoor de betrokken afnemer bij spontane gegevensverstrekking geautoriseerd is, gewijzigd is bij een persoon waar de afnemer een afnemersindicatie heeft staan. Deze spontane mutatie wordt alleen verstuurd, indien deze wijziging het gevolg is van een aanpassing van de verblijfplaatsgegevens vanwege een infrastructurele wijziging.
@@ -6310,7 +6839,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ha01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ha01
 Berichtnaam:: Ad hoc antwoord
 Omschrijving:: Antwoord op een gestelde ad hoc vraag. Dit antwoord wordt slechts verstuurd als de afnemer voor alle gebruikte gegevens geautoriseerd is bij de ad hoc gegevensverstrekking.
@@ -6324,7 +6853,7 @@ berichtnummer = 4 posities +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
@@ -6339,7 +6868,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Hf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Hf01
 Berichtnaam:: Fout: ad hoc vraag niet te beantwoorden
 Omschrijving:: Indien de vraag niet te beantwoorden is, wordt deze melding gestuurd.
@@ -6353,7 +6882,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 G =::: persoon komt niet voor
 H =::: betrokkene heeft om geheimhouding verzocht
 R =::: geen autorisatie voor het stellen van ad hoc vragen over deze persoon
@@ -6371,7 +6900,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Hq01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Hq01
 Berichtnaam:: Ad hoc vraag
 Omschrijving:: Dit bericht wordt door een afnemer verstuurd aan BRP-V met de bedoeling aan de hand van de opgegeven identificatie, gegevens over de persoon verstrekt te krijgen.
@@ -6391,7 +6920,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ng01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ng01
 Berichtnaam:: Afvoeren PL
 Omschrijving:: Kennisgeving van het feit dat er een PL is afgevoerd aan elke afnemer, die zijn afnemersindicatie op de betreffende PL heeft geplaatst.
@@ -6412,7 +6941,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Sv01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Sv01
 Berichtnaam:: Selectieverstrekking
 Omschrijving:: Na het draaien van de selectie zonder plaatsing van afnemersindicaties op persoonslijsten wordt voor ieder van de personen die aan de gestelde criteria voldoen, dit bericht verstuurd.
@@ -6426,7 +6955,7 @@ berichtnummer = 4 posities +
 status = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 A =::: PL is actueel
 E =::: bijhouden PL opgeschort wegens emigratie m.i.v. "datum"
 M =::: bijhouden PL opgeschort wegens Ministerieel besluit m.i.v. "datum"
@@ -6441,7 +6970,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Sv11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Sv11
 Berichtnaam:: Niemand geselecteerd
 Omschrijving:: Indien na het draaien van de selectie door de gemeente blijkt dat niemand aan de gestelde voorwaarden voldoet, wordt dit bericht verstuurd.
@@ -6458,7 +6987,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Wa11]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Wa11
 Berichtnaam:: Wijziging A‑nummer ten behoeve van afnemers
 Omschrijving:: Melding van een wijziging van het A‑nummer aan elke afnemer die zijn afnemersindicatie op de betreffende PL heeft geplaatst.
@@ -6480,7 +7009,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Xa01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Xa01
 Berichtnaam:: Ad hoc adresantwoord
 Omschrijving:: De A‑nummers en verder gevraagde gegevens van de op het opgegeven adres ingeschreven personen.
@@ -6499,7 +7028,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Xf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Xf01
 Berichtnaam:: Fout: ad hoc adresvraag niet te beantwoorden
 Omschrijving:: Indien de gestelde ad hoc adresvraag niet te beantwoorden is, wordt dit bericht teruggestuurd.
@@ -6513,7 +7042,7 @@ berichtnummer = 4 posities +
 foutreden = 1 positie
 +
 --
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 G =::: adres dan wel persoon komt niet voor
 P =::: antwoordbericht te groot
 U =::: eenduidige identificatie niet gelukt
@@ -6531,7 +7060,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Xq01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Xq01
 Berichtnaam:: Ad hoc adresvraag
 Omschrijving:: Op basis van de in dit bericht verstrekte unieke adresidentificatie dan wel persoonsidentificatie worden de A‑nummers en de verder gevraagde gegevens van de actueel op dat adres ingeschreven personen verstrekt, indien bij persoonsidentificatie geldt dat de persoon tot de doelgroep van de afnemer m.b.t. ad hoc gegevensverstrekking behoort en bij adresidentificatie tenminste een van die personen tot de doelgroep van de afnemer m.b.t. ad hoc gegevensverstrekking behoort.
@@ -6800,7 +7329,7 @@ ifdef::backend-html5[''']
 
 De BRP Tabellen API is een API waarmee het voor gemeenten, RNI en afnemers mogelijk is om de landelijke tabellen te raadplegen.
 
-URI: ++{++basis++_++url++}++/tabellen/{tabelaanduiding}
+URI: {basis_url}/tabellen/{tabelaanduiding}
 
 Method: GET
 
@@ -6809,20 +7338,20 @@ Hierin is {tabelaanduiding} een path parameter met de naam van de te bevragen ta
 [.center,width="100%,cols="50%,50%%",options="header",]
 |===
 |Tabel |Tabelaanduiding
-|32 Nationaliteitentabel |Nationaliteiten
-|33 Gemeententabel |Gemeenten
-|34 Landentabel |Landen
-|36 Voorvoegseltabel |Voorvoegsels
-|37 Tabel Reden opnemen/beeïndigen nationaliteit |Redenen_Opnemen_Beeindigen_Nationaliteit
-|38 Tabel Adellijke titel/predicaat |Adellijke_Titels_Predicaten
-|39 Tabel Akteaanduiding |Akteaanduidingen
-|41 Tabel Reden ontbinding/nietigverklaring huwelijk/geregistreerd partnerschap |Redenen_Ontbinding_Nietigverklaring_Huwelijk_Geregistreerd_Partnerschap
-|48 Tabel Nederlands reisdocument |Nederlandse_Reisdocumenten
-|49 Tabel Autoriteit van afgifte Nederlands reisdocument |Autoriteiten_Van_Afgifte_Nederlands_Reisdocument
-|56 Verblijfstiteltabel |Verblijfstitels
-|59 BRP-deelnemerstabel |BRP-deelnemers
-|60 RNI-deelnemerstabel |RNI-deelnemers
-|61 Gezagsverhoudingentabel |Gezagsverhoudingen
+|32 Nationaliteitentabel |nationaliteiten
+|33 Gemeententabel |gemeenten
+|34 Landentabel |landen
+|36 Voorvoegseltabel |voorvoegsels
+|37 Tabel Reden opnemen/beeïndigen nationaliteit |redenen-opnemen-beeindigen-nationaliteit
+|38 Tabel Adellijke titel/predicaat |adellijke-titels-predicaten
+|39 Tabel Akteaanduiding |akteaanduidingen
+|41 Tabel Reden ontbinding/nietigverklaring huwelijk/geregistreerd partnerschap |redenen-ontbinding-nietigverklaring-huwelijk-geregistreerd-partnerschap
+|48 Tabel Nederlands reisdocument |nederlandse-reisdocumenten
+|49 Tabel Autoriteit van afgifte Nederlands reisdocument |autoriteiten-van-afgifte-nederlands-reisdocument
+|56 Verblijfstiteltabel |verblijfstitels
+|59 BRP-deelnemerstabel |brp-deelnemers
+|60 RNI-deelnemerstabel |rni-deelnemers
+|61 Gezagsverhoudingentabel |gezagsverhoudingen
 |===
 
 ===== Input
@@ -6988,7 +7517,7 @@ ifdef::backend-html5[''']
 ===== Beschrijving van de BRP-berichten
 
 [#Cb01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Cb01
 Berichtnaam:: Beëindigen tabelregel in Autorisatietabel
 Omschrijving:: Bericht ter beëindiging van een tabelregel in de Autorisatietabel.
@@ -7009,7 +7538,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Ct01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Ct01
 Berichtnaam:: Toevoegen tabelregel aan Autorisatietabel
 Omschrijving:: Bericht ter uitbreiding van de Autorisatietabel.
@@ -7028,7 +7557,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Cw01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Cw01
 Berichtnaam:: Wijzigen tabelregel in Autorisatietabel
 Omschrijving:: Bericht ter wijziging van een tabelregel in de Autorisatietabel.
@@ -7050,7 +7579,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Dt01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Dt01
 Berichtnaam:: Toevoegen tabelregel
 Omschrijving:: Bericht ter uitbreiding van een tabel niet zijnde de autorisatietabel, de voorvoegseltabel, de tabel adellijke titel/predicaat of PK‑afnemerstabel.
@@ -7075,7 +7604,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Dw01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Dw01
 Berichtnaam:: Wijzigen tabelregel
 Omschrijving:: Bericht ter wijziging van een tabel niet zijnde de autorisatietabel, de voorvoegseltabel, de tabel adellijke titel/predicaat of PK‑afnemerstabel.
@@ -7100,7 +7629,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Pf01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Pf01
 Berichtnaam:: Fout: cyclus
 Omschrijving:: Bericht dat wordt verstuurd indien er een bericht binnenkomt dat niet in een cyclus kan worden geplaatst of waarvan het berichttype niet gedefinieerd is.
@@ -7117,7 +7646,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Pf02]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Pf02
 Berichtnaam:: Fout: syntax
 Omschrijving:: Bericht dat wordt verstuurd als reactie op een ontvangen bericht dat niet voldoet aan de specificaties van het berichtenuitwisselingsformaat.
@@ -7134,7 +7663,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Pf03]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Pf03
 Berichtnaam:: Fout: inhoudelijk
 Omschrijving:: Bericht dat wordt verstuurd bij inhoudelijke fouten die zo ernstig zijn dat het bericht niet is te verwerken.
@@ -7151,7 +7680,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Vb01]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Vb01
 Berichtnaam:: Vrij bericht
 Omschrijving:: Bericht dat niet automatisch afgehandeld wordt. Het kan binnen de BRP gebruikt worden voor bronmeldingen en foutmeldingen van algemene aard. Het is vergelijkbaar met een notitie op papier.
@@ -7170,7 +7699,7 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Vb02]
-[horizontal,labelwidth=35%,itemwidth=65%]
+[horizontal,labelwidth=35,itemwidth=65]
 Berichtnummer:: Vb02
 Berichtnaam:: Vrij bericht via de webservice StuurGBAbericht
 Omschrijving:: Bericht dat niet automatisch afgehandeld wordt. Het kan binnen de BRP gebruikt worden voor bronmeldingen en foutmeldingen van algemene aard. Het is vergelijkbaar met een notitie op papier.
@@ -7191,15 +7720,15 @@ ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
 [#Null]
-[horizontal,labelwidth=35%,itemwidth=65%]
-Berichtnummer:: {empty}
+[horizontal,labelwidth=35,itemwidth=65]
+Berichtnummer:: Null
 Berichtnaam:: Verwerkbevestiging (Null-bericht)
 Omschrijving:: Bericht dat in bepaalde cycli wordt verstuurd ter bevestiging van de verwerking van de gegevens die opgenomen zijn in het eraan voorafgaande bericht in de cyclus.
 Te verzenden door:: gemeente, RNI, terugmeldvoorziening, afnemer, BRP-V
 Te verzenden aan:: gemeente, RNI, IND, RvIG
 Volgt op bericht:: <<Av01,Av01>>, <<Cb01,Cb01>>, <<Ct01,Ct01>>, <<Cw01,Cw01>>, <<Dt01,Dt01>>, <<Dw01,Dw01>>, <<Iv01,Iv01>>, <<Jv01,Jv01>>, <<Og11,Og11>>, <<Rv01,Rv01>>, <<Tb02,Tb02>>, <<Tv01,Tv01>> en <<Wa01,Wa01>>
 Wordt gevolgd door:: {empty}
-Kop bevat:: {empty}
+Kop bevat:: berichtnummer = 4 posities (alléén in het JSON-Berichtformaat)
 Inhoud bevat:: {empty}
 
 ifdef::backend-pdf[<<<]
@@ -7272,7 +7801,7 @@ De velden in het stuurrecord hebben de volgende betekenis:
 |Version |5 |Het versienummer van de standaard, in de vorm VV.MM, waarbij VV het eigenlijke versienummer is, en MM een postfix die het medium aangeeft.
 |VolSeqNo |3 |Volgnummer van dit volume. De verschillende volumes in een volume set worden met dit veld opeenvolgend genummerd, te beginnen met 001.
 |RecordSize |5 |De grootte van een record, in bytes. De stelregel dat alle records binnen één volume dezelfde lengte hebben wordt echter altijd gehandhaafd. De minimale recordlengte wordt gesteld op 128.
-|PaddingCharacter |1 |Het teken dat gebruikt wordt om het laatste record van een bericht of het afsluitrecord aan te vullen tot de gebruikte record grootte. Hiervoor wordt bij default de asterisk "++*++" gebruikt (Teletexcode 2A), omdat dit teken in de BRP-gegevens niet of nauwelijks voorkomt. Het teken is opgenomen in het stuurrecord voor het geval het gebruik van de ++*++ op enigerlei systeem problemen op zou leveren.
+|PaddingCharacter |1 |Het teken dat gebruikt wordt om het laatste record van een bericht of het afsluitrecord aan te vullen tot de gebruikte record grootte. Hiervoor wordt bij default de asterisk "*" gebruikt (Teletexcode 2A), omdat dit teken in de BRP-gegevens niet of nauwelijks voorkomt. Het teken is opgenomen in het stuurrecord voor het geval het gebruik van de * op enigerlei systeem problemen op zou leveren.
 |Reserved |480 |De overige bytes in het stuurrecord hebben geen betekenis.
 |===
 
@@ -7333,7 +7862,7 @@ of eenvoudiger
 nv = \left\lbrack \frac{(\text{BodyLength} + 88)}{\text{RecordSize}} \right\rbrack
 ++++
 
-waarbij de rechte haken ++[]++ staan voor de entier-functie (trunceren).
+waarbij de rechte haken [] staan voor de entier-functie (trunceren).
 
 Het aantal opvul-bytes nf in het laatste record is dan
 
@@ -7377,7 +7906,7 @@ De puntkomma-constructie en met name het variabel aantal puntkommatekens per rec
 
 Gegevens die in een AM-bestand en in het berichtenverkeer worden "meeverstrekt" (zie <<_meeverstrekking_van_de_groepen_procedure_en_onjuist>> en <<_meeverstrekken_van_verificatie_en_rni_deelnemergegevens>>) worden niet meeverstrekt in een CSV-bestand. Door de rubrieknummers waarmee dergelijke gegevens corresponderen op te nemen in de kopregel kunnen deze gegevens wel verstrekt worden.
 
-Scheidingstekens die in de inhoud voorkomen, worden vooraf gegaan door een '++\++' (backslash). Indien een '++\++'-teken zelf in de inhoud voorkomt, wordt deze ook voorafgegaan door een '++\++'.
+Scheidingstekens die in de inhoud voorkomen, worden vooraf gegaan door een '\' (backslash). Indien een '\'-teken zelf in de inhoud voorkomt, wordt deze ook voorafgegaan door een '\'.
 
 De voor de codering gebruikte karakterset is UTF-8.
 
@@ -7415,7 +7944,7 @@ Rubriek 1: Pietersen (de naam van de persoon)
 
 Rubriek 2: 19600120 (de geboortedatum van de persoon)
 
-Rubriek 3: ++<++afwezig++>++ (Ouder1, Brood, heeft geen voorvoegsel)
+Rubriek 3: <afwezig> (Ouder1, Brood, heeft geen voorvoegsel)
 
 Rubriek 4: Brood (de geslachtsnaam van Ouder1)
 

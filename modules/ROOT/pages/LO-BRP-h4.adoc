@@ -112,7 +112,7 @@ Voor afgeleide gegevens worden ook rubrieksaanduidingen gebruikt, maar daarin be
 
 Er zijn binnen de BRP zes soorten gegevens gedefinieerd:
 
-[horizontal,labelwidth=5%,itemwidth=95%]
+[horizontal,labelwidth=5,itemwidth=95]
 1 =:: algemeen gegeven;
 3 =:: administratief gegeven;
 4 =:: verwijsgegeven;
@@ -229,7 +229,7 @@ In  <<_beschrijving_persoonslijst_en_verwijzing_als_ingezetene_of_overleden_inge
 
 Om aan te geven dat van een verzameling groepen of elementen er slechts één tegelijkertijd voor kan komen, is de volgende notatiewijze gebruikt: of D of E. Bijvoorbeeld:
 
-[horizontal,labelwidth=15%,itemwidth=85%]
+[horizontal,labelwidth=15,itemwidth=85]
 Voorwaarden:: De groepen A, B, C en of D of E komen voor.
 
 Betekent dat de drie groepen A en B en C voorkomen, en dat van de twee groepen D en E er één (niet beide) voorkomt.
@@ -560,8 +560,8 @@ Groepsopsomming::
 <<g88,88>>:::: RNI-deelnemer
 Voorwaarden:: De groepen <<g09,09>>, <<g72,72>>, <<g85,85>> en <<g86,86>> komen verplicht voor. +
 De groepen <<g13,13>> en <<g14,14>> komen niet tegelijkertijd voor; als groep <<g14,14>> eenmaal is opgenomen, blijft deze actueel totdat groep <<g13,13>> opgenomen wordt. +
-Voor categorie <<g08,08>> geldt: of groep <<g13,13>> komt voor of de groepen <<g10,10>> en <<g11,11>> komen voor. Groep <<g12,12>> komt niet voor. +
-Voor categorie <<c08-58,58>> geldt: of groep <<g13,13>> komt voor of de groepen <<g10,10>>, en of <<g11,11>> of <<g12,12>> komen voor. +
+Voor categorie <<g08,08>> geldt: of groep <<g13,13>> komt voor of de groepen <<g10,10>> en <<g11,11>> komen voor. Groep <<g12,12>> mag niet meer voorkomen op PL’en die op 1 januari 2024 nog niet opgeschort waren wegens overlijden, maar kan nog wel voorkomen. +
+Voor categorie <<c08-58,58>> geldt: of groep <<g13,13>> komt voor of de groepen <<g10,10>>, en of <<g11,11>> of <<g12,12>> komen voor. Groep <<g12,12>> mag niet meer voorkomen in categorieën die na 1 januari 2024 historisch zijn geworden, maar kan daar nog wel voorkomen. +
 Groep <<g84,84>> kan uitsluitend in categorie <<c08-58,58>> voorkomen. +
 Groep <<g88,88>> kan uitsluitend voorkomen op een PL die deel uitmaakt van de RNI.
 Gebruik:: {empty}
@@ -1029,12 +1029,14 @@ Voorwaarden:: Voor categorie <<c08-58,08>> geldt: +
 Indien de groep voorkomt, komen de elementen <<e1110,11.10>>, <<e1115,11.15>>, <<e1120,11.20>>, <<e1170,11.70>>, <<e1180,11.80>> en <<e1190,11.90>> verplicht voor. +
 De in deze groep opgenomen gegevens voor de elementen <<e1115,11.15>>, <<e1120,11.20>>, <<e1130,11.30>>, <<e1140,11.40>>, <<e1160,11.60>>, <<e1170,11.70>> en <<e1190,11.90>> moeten overeenkomen met die van een adres van het adresseerbare object in de BAG dat is aangeduid met de inhoud van element <<e1180,11.80>>. Zolang het via element <<e1180,11.80>> gekoppelde adresseerbaar object in de BAG de indicatie “geconstateerd” heeft of zolang het gegeven van het adres, dat via element <<e1190,11.90>> gekoppeld is, in de BAG in onderzoek staat, mag voor die rubriek een andere waarde in de BRP worden opgenomen dan in de BAG staat geregistreerd. +
 De inhoud van element <<e1190,11.90>> moet altijd het hoofdadres aanduiden van het adresseerbare object in de BAG dat is aangeduid met element <<e1180,11.80>>, tenzij in groep <<g10,10>> Adreshouding het element <<e1010,10.10>> Functie adres waarde "B" heeft en het gebruiksdoel van het adresseerbare object in de BAG niet "Woonfunctie" bevat. In dat geval mag in plaats van het hoofdadres ook een nevenadres van het adresseerbare object in de BAG worden gebruikt. +
-Het element <<e1150,11.50>> komt niet voor. +
+Het element <<e1150,11.50>> mag niet meer voorkomen op PL’en die op 1 januari 2024 nog niet opgeschort waren wegens overlijden, maar kan nog wel
+voorkomen. +
 +
 Voor categorie <<c08-58,58>>, <<c16-66,16>> en <<c16-66,66>> geldt: +
 Indien de groep voorkomt, komt element <<e1110,11.10>> verplicht voor. +
 De elementen <<e1140,11.40>> en <<e1150,11.50>> mogen niet gelijktijdig voorkomen. +
-Als één van de vier elementen <<e1115,11.15>>, <<e1170,11.70>>, <<e1180,11.80>> of <<e1190,11.90>> voorkomt, komen ook de andere drie elementen voor en ook element <<e1120,11.20>> en komt element <<e1150,11.50>> niet voor.
+Als één van de vier elementen <<e1115,11.15>>, <<e1170,11.70>>, <<e1180,11.80>> of <<e1190,11.90>> voorkomt, komen ook de andere drie elementen en element <<e1120,11.20>> voor. +
+Het element <<e1150,11.50>> mag niet meer voorkomen in categorieën die na 1 januari 2024 historisch zijn geworden, maar kan daar nog wel voorkomen.
 Gebruik:: {empty}
 
 ifdef::backend-pdf[<<<]
@@ -1049,7 +1051,13 @@ Soort:: Algemene gegevens
 Elementopsomming::
 [horizontal,labelwidth=10,itemwidth=90]
 <<e1210,12.10>>:::: Locatiebeschrijving
-Voorwaarden:: {empty}
+Voorwaarden:: Voor categorie <<c08-58,08>> geldt: +
+Deze groep mag niet meer voorkomen op PL’en die op 1 januari 2024 nog
+niet opgeschort waren wegens overlijden, maar kan daar nog wel
+voorkomen. +
+Voor categorie <<c08-58,58>> geldt: +
+Deze groep mag niet meer voorkomen in categorieën die na 1 januari 2024
+historisch zijn geworden, maar kan daar nog wel voorkomen.
 Gebruik:: {empty}
 
 ifdef::backend-pdf[<<<]
@@ -1828,8 +1836,8 @@ Mogelijke waarden:: De uitkomsten van een specifiek algoritme dat is ontworpen v
 Voorwaarden:: Indien het nummer per cijfer wordt aangeduid (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9), dan zijn de volgende voorwaarden te controleren:
 * a0 is altijd ongelijk aan nul "0";
 * 2 opeenvolgende cijfers zijn ongelijk;
-* a0{plus}a1{plus}…{plus}a9 is deelbaar door 11, met rest 0 of 5;
-* (1++*++a0){plus}(2++*++a1){plus}(4++*++a2){plus}…{plus}(512++*++a9) is deelbaar door 11;
+* a0+a1+…+a9 is deelbaar door 11, met rest 0 of 5;
+* (1*a0)+(2*a1)+(4*a2)+…+(512*a9) is deelbaar door 11;
 * het nummer moet uniek zijn. Dit wordt alleen binnen de gemeente gecontroleerd.
 
 ifdef::backend-pdf[<<<]
@@ -1846,7 +1854,7 @@ Standaardwaarde:: Uitsluitend voor categorie <<c01-51,01>> Persoon is de standaa
 Voor de overige categorieën is de standaardwaarde niet van toepassing.
 Mogelijke waarden:: Elk nummer dat voldoet aan de bij de voorwaarden beschreven proef.
 Voorwaarden:: Indien het nummer per cijfer wordt aangeduid (s0 s1 s2 s3 s4 s5 s6 s7 s8), dan is de volgende voorwaarde te controleren:
-* (9++*++s0){plus}(8++*++s1){plus}(7++*++s2){plus}…{plus}(2++*++s7)-(1++*++s8) is deelbaar door 11.
+* (9*s0)+(8*s1)+(7*s2)+…+(2*s7)-(1*s8) is deelbaar door 11.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -2213,15 +2221,15 @@ ifdef::backend-html5[''']
 Elementnummer:: 11.10
 Elementnaam:: Straatnaam
 Toelichting:: De officiële straatnaam zoals door het gemeentebestuur is vastgesteld dan wel een kopie van de inhoud van element <<e1115,11.15>> Naam openbare ruimte, +
-indien noodzakelijk afgekort volgens de NEN-5825 ++[++2002++]++ norm.
+indien noodzakelijk afgekort volgens de NEN-5825 [2002] norm.
 Lengte:: 1-24
 Type:: Alfanumeriek
 Standaardwaarde:: .
-Mogelijke waarden:: Straatnaam volgens NEN 5825 ++[++2002++]++-norm +
+Mogelijke waarden:: Straatnaam volgens NEN 5825 [2002]-norm +
 Standaardwaarde indien onbekend. +
 Als straatnaam is niet toegestaan een postbus (postbox) en een poste restante.
 Voorwaarden:: Voor categorie <<c08-58,08>> geldt: +
-De waarde komt overeen met de inhoud van element <<e1115,11.15>> Naam openbare ruimte, indien langer dan 24 tekens verkort volgens de NEN-5825 ++[++2002++]++ norm. De standaardwaarde komt niet voor.
+De waarde komt overeen met de inhoud van element <<e1115,11.15>> Naam openbare ruimte, indien langer dan 24 tekens verkort volgens de NEN-5825 [2002] norm. De standaardwaarde komt niet voor.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -2294,7 +2302,10 @@ Type:: Alfanumeriek
 Standaardwaarde:: {empty}
 Mogelijke waarden:: by (= bij) +
 to (= tegenover)
-Voorwaarden:: Dit element komt niet voor in categorie <<c08-58,08>>.
+Voorwaarden:: Voor categorie 08 geldt: +
+Dit element mag niet meer voorkomen op PL’en die op 1 januari 2024 nog niet opgeschort waren wegens overlijden, maar kan daar nog wel voorkomen. +
+Voor categorie 58 geldt: +
+Dit element mag niet meer voorkomen in categorieën die na 1 januari 2024 historisch zijn geworden, maar kan daar nog wel voorkomen.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -2366,7 +2377,10 @@ Lengte:: 1-35
 Type:: Alfanumeriek
 Standaardwaarde:: {empty}
 Mogelijke waarden:: Als locatiebeschrijving is niet toegestaan een postbus (postbox) en een poste restante.
-Voorwaarden:: {empty}
+Voorwaarden:: Voor categorie <<c08-58,08>> geldt: +
+Dit element mag niet meer voorkomen op PL’en die op 1 januari 2024 nog niet opgeschort waren wegens overlijden, maar kan daar nog wel voorkomen. +
+Voor categorie <<c08-58,58>> geldt: +
+Dit element mag niet meer voorkomen in categorieën die na 1 januari 2024 historisch zijn geworden, maar kan daar nog wel voorkomen.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -2509,13 +2523,13 @@ ifdef::backend-html5[''']
 [horizontal,labelwidth=35,itemwidth=65]
 Elementnummer:: 16.20
 Elementnaam:: Verificatie-indicatie
-Toelichting:: Een aanduiding die aangeeft of is vastgesteld dat het een geldig telefoonnummer is en of is vastgesteld dat de betrokken persoon via dit telefoonnummer kan worden bereikt
+Toelichting:: Een aanduiding die aangeeft of is vastgesteld dat het een geldig telefoonnummer is en of is vastgesteld dat de betrokken persoon via dit telefoonnummer kan worden bereikt.
 Lengte:: 2
 Type:: Alfanumeriek
 Standaardwaarde:: {empty}
 Mogelijke waarden:: NV (Niet geverifieerd) +
-BV (Bestaan geverifieerd) +
-PV (Persoon geverifieerd (nummer hoort bij deze persoon))
+BV (Bestaan geverifieerd; iemand heeft het bestaan van het telefoonnummer bevestigd) +
+PV (Persoon geverifieerd; er is vastgesteld dat het telefoonnummer behoort bij de persoon bij wie de persoonstlijst hoort)
 Voorwaarden:: {empty}
 
 ifdef::backend-pdf[<<<]
@@ -2553,13 +2567,13 @@ ifdef::backend-html5[''']
 [horizontal,labelwidth=35,itemwidth=65]
 Elementnummer:: 17.20
 Elementnaam:: Verificatie-indicatie
-Toelichting:: Een aanduiding die aangeeft of is vastgesteld dat het een geldig e-mailadres is en of is vastgesteld dat de betrokken persoon via dit e-mailadres kan worden bereikt
+Toelichting:: Een aanduiding die aangeeft of is vastgesteld dat het een geldig e-mailadres is en of is vastgesteld dat de betrokken persoon via dit e-mailadres kan worden bereikt.
 Lengte:: 2
 Type:: Alfanumeriek
 Standaardwaarde:: {empty}
 Mogelijke waarden:: NV (Niet geverifieerd) +
-BV (Bestaan geverifieerd) +
-PV (Persoon geverifieerd (e-mailadres hoort bij deze persoon))
+BV (Bestaan geverifieerd; iemand heeft het bestaan van het e-mailadres bevestigd)
+PV (Persoon geverifieerd; er is vastgesteld dat het e-mailadres behoort bij de persoon bij wie de persoonstlijst hoort)
 Voorwaarden:: {empty}
 
 ifdef::backend-pdf[<<<]
@@ -2619,8 +2633,8 @@ Mogelijke waarden:: De uitkomsten van een specifiek algoritme dat is ontworpen v
 Voorwaarden:: Indien het nummer per cijfer wordt aangeduid (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9), dan zijn de volgende voorwaarden te controleren:
 * a0 is altijd ongelijk aan nul "0";
 * 2 opeenvolgende cijfers zijn ongelijk;
-* a0{plus}a1{plus}…{plus}a9 is deelbaar door 11, met rest 0 of 5;
-* (1++*++a0){plus}(2++*++a1){plus}(4++*++a2){plus}…{plus}(512++*++a9) is deelbaar door 11.
+* a0+a1+…+a9 is deelbaar door 11, met rest 0 of 5;
+* (1*a0)+(2*a1)+(4*a2)+…+(512*a9) is deelbaar door 11.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -2637,8 +2651,8 @@ Mogelijke waarden:: De uitkomsten van een specifiek algoritme dat is ontworpen v
 Voorwaarden:: Indien het nummer per cijfer wordt aangeduid (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9), dan zijn de volgende voorwaarden te controleren:
 * a0 is altijd ongelijk aan nul "0";
 * 2 opeenvolgende cijfers zijn ongelijk;
-* a0{plus}a1{plus}…{plus}a9 is deelbaar door 11, met rest 0 of 5;
-* (1++*++a0){plus}(2++*++a1){plus}(4++*++a2){plus}…{plus}(512++*++a9) is deelbaar door 11.
+* a0+a1+…+a9 is deelbaar door 11, met rest 0 of 5;
+* (1*a0)+(2*a1)+(4*a2)+…+(512*a9) is deelbaar door 11.
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -3198,7 +3212,7 @@ Toelichting:: Het persoonsnummer dat door een EU-land is afgegeven aan een onder
 Lengte:: 1-40
 Type:: Alfanumeriek
 Standaardwaarde:: {empty}
-Mogelijke waarden:: Het buitenlands persoonsnummer zoals dat is opgenomen op het overgelegde reisdocument. Het nummer bestaat uit cijfers (0...9, HEX 30...39), hoofdletters (A...Z, HEX 41...5A), kleine letters (a...z, HEX 61...7A) en/of een beperkt aantal speciale tekens ( (spatie, HEX 20), {plus} (plus, HEX 2B), - (strepje, HEX 2D), . (punt, HEX 2E), / (schuine streep, HEX 2F))
+Mogelijke waarden:: Het buitenlands persoonsnummer zoals dat is opgenomen op het overgelegde reisdocument. Het nummer bestaat uit cijfers (0...9, HEX 30...39), hoofdletters (A...Z, HEX 41...5A), kleine letters (a...z, HEX 61...7A) en/of een beperkt aantal speciale tekens ( (spatie, HEX 20), + (plus, HEX 2B), - (strepje, HEX 2D), . (punt, HEX 2E), / (schuine streep, HEX 2F))
 Voorwaarden:: De persoon heeft de betrokken EU-nationaliteit en is op het moment van opname geen Nederlander en wordt niet behandeld als Nederlander.
 
 ifdef::backend-pdf[<<<]
@@ -3570,9 +3584,9 @@ Tabelregelelementen::
 |[[e9414]]94.14 3+|ISO 3166-1 Numerieke code
 ||Numeriek |3 posities |
 |[[e9415]]94.15 3+|ISO 3166-2 code
-||Alfanumeriek |6 posities |
+||Alfanumeriek |4-6 posities |
 |[[e9416]]94.16 3+|ISO 3166 Engelse naam
-||Alfanumeriek |80 posities |
+||Alfanumeriek |1-80 posities |
 |[[r349997]]99.97 3+|Indicatie einddatum fictief
 ||Alfanumeriek |1 positie |
 | 3+|Einddatum is fictief; er is geen officiële bron voor.
@@ -5101,6 +5115,7 @@ Opsomming van de categorieën van afgeleide gegevens:
 [horizontal,labelwidth=20,itemwidth=80]
 Aanduiding:: Naam
 <<cax,AX>>:: Bewoning op een adres
+<<cgx,GX>>:: Gebeurtenis
 <<cpa-ph-px,PA/PH/PX>>:: Persoon
 
 ifdef::backend-pdf[<<<]
@@ -5114,6 +5129,19 @@ Toelichting:: Informatie over de bewoning op een adres in een periode
 Groepsopsomming::
 [horizontal,labelwidth=10,itemwidth=90]
 <<gbw,BW>>:::: Bewoning
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
+[#cgx]
+[horizontal,labelwidth=35,itemwidth=65]
+Categorieaanduiding:: GX
+Categorienaam:: Gebeurtenis
+Toelichting:: Informatie over een gebeurtenis op een persoonslijst
+Groepsopsomming::
+[horizontal,labelwidth=10,itemwidth=90]
+<<gov,OV>>:::: Overleden
+<<gvh,VH>>:::: Verhuisd
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
@@ -5137,6 +5165,7 @@ Groepsopsomming::
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
+
 ==== Beschrijving van de groepen
 
 Opsomming van de groepen:
@@ -5152,6 +5181,8 @@ Aanduiding:: Naam
 <<gnm,NM>>:: Naam
 <<gnt,NT>>:: Nationaliteit
 <<gou,OU>>:: Ouder
+<<gov,OV>>:: Overleden
+<<gvh,VH>>:: Verhuisd
 <<gvp,VP>>:: Verblijfplaats
 
 ifdef::backend-pdf[<<<]
@@ -5280,6 +5311,33 @@ Elementopsomming::
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
 
+[#gov]
+[horizontal,labelwidth=35,itemwidth=65]
+Groepaanduiding:: OV
+Groepnaam:: Overleden
+Toelichting:: Gebeurtenissen die te maken hebben met een overlijden
+Soort:: Afgeleide gegevens
+Elementopsomming::
+[horizontal,labelwidth=10,itemwidth=90]
+<<eOV01,OV.01>>::: Overleden
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
+[#gvh]
+[horizontal,labelwidth=35,itemwidth=65]
+Groepaanduiding:: VH
+Groepnaam:: Verhuisd
+Toelichting:: Gebeurtenissen die te maken hebben met een verhuizing 
+Soort:: Afgeleide gegevens
+Elementopsomming::
+[horizontal,labelwidth=10,itemwidth=90]
+<<eVH01,VH.01>>::: Verhuisd naar het buitenland
+<<eVH02,VH.02>>::: Verhuisd intergemeentelijk
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
 [#gvp]
 [horizontal,labelwidth=35,itemwidth=65]
 Groepaanduiding:: VP
@@ -5320,6 +5378,9 @@ Aanduiding:: Naam
 <<eNM06,NM.06>>:: Naamgebruik in lopende tekst
 <<eNT01,NT.01>>:: Type nationaliteit
 <<eOU01,OU.01>>:: Voorletters ouder
+<<eOV01,OV.01>>:: Overleden
+<<eVH01,VH.01>>:: Verhuisd naar het buitenland
+<<eVH02,VH.02>>:: Verhuisd intergemeentelijk
 <<eVP01,VP.01>>:: Begindatum adreshouding
 <<eVP02,VP.02>>:: Type verblijfplaats
 <<eVP03,VP.03>>:: Adresregel 1
@@ -5400,7 +5461,7 @@ Mogelijke waarden:: {empty}
 | | 2+|datumVan |date |Begindatum van de periode waarin de bewoners in deze samenstelling woonachtig waren op het gegeven adresseerbare object.
 | | 2+|datumTot |date |Einddatum van de periode waarin de bewoners in deze samenstelling woonachtig waren op het gegeven adresseerbare object.
 
-Als in de vraag een peildatum was meegegeven, is de datumTot de peildatum {plus} 1 dag.
+Als in de vraag een peildatum was meegegeven, is de datumTot de peildatum + 1 dag.
 | 3+|bewoners |array of objects |De personen die in de bewoning periode staan ingeschreven op het adresseerbaar object.
 | | 2+|burgerservicenummer |string |<<e1020,01.10.20>> Burgerservicenummer van de bewoner
 | | 2+|naam| obect |
@@ -5781,6 +5842,79 @@ Bewerking:: Afleiden
 Lengte:: 1-40
 Type:: Alfanumeriek
 Mogelijke waarden:: {empty}
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
+[#eOV01]
+[horizontal,labelwidth=35,itemwidth=65]
+Elementaanduiding:: OV.01
+Elementnaam:: Overleden
+Toelichting:: Gebeurtenis die aangeeft dat de persoon is overleden. 
+Afgeleid van::
+* <<e6720,07.67.20>> Omschrijving reden opschorting bijhouding
+Bewerking:: Afleiden
+Lengte:: {empty}
+Type:: JSON-object
+Mogelijke waarden:: {empty}
+
+[width="100%",cols="3%,3%,31%,10%,50%",options="header",]
+|===
+3+|Element naam|Type |Mogelijke waarden / corresponderende rubriek in BRP-V
+3+|data |object |<<eOV01,GX.OV.01>> Overleden
+| 2+|burgerservicenummer |string |<<e0120,01.01.20>> Burgerservicenummer
+| 2+|overlijden |object |
+| | |datum |date |<<e0810,06.08.10>> Datum overlijden 
+|===
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
+[#eVH01]
+[horizontal,labelwidth=35,itemwidth=65]
+Elementaanduiding:: VH.01
+Elementnaam:: Verhuisd naar het buitenland
+Toelichting:: Gebeurtenis die aangeeft dat de persoon is geëmigreerd.
+Afgeleid van::
+* <<e6720,07.67.20>> Omschrijving reden opschorting bijhouding
+* <<e1320,08.13.20>> Datum aanvang adres buitenland
+Bewerking:: Afleiden
+Lengte:: {empty}
+Type:: JSON-object
+Mogelijke waarden:: {empty}
+
+[width="100%",cols="3%,3%,31%,10%,50%",options="header",]
+|===
+3+|Element naam|Type |Mogelijke waarden / corresponderende rubriek in BRP-V
+3+|data |object |<<eVH01,GX.VH.01>> Verhuisd naar het buitenland
+| 2+|burgerservicenummer |string |<<e0120,01.01.20>> Burgerservicenummer
+| 2+|verblijfplaats |object |
+| | |datumVan |date |<<e1320,08.13.20>> Datum aanvang adres buitenland
+|===
+
+ifdef::backend-pdf[<<<]
+ifdef::backend-html5[''']
+
+[#eVH02]
+[horizontal,labelwidth=35,itemwidth=65]
+Elementaanduiding:: VH.02
+Elementnaam:: Verhuisd intergemeentelijk
+Toelichting:: Gebeurtenis die aangeeft dat de persoon naar een andere gemeente is verhuisd.
+Afgeleid van::
+* <<e0910,08.09.10>> Gemeente van inschrijving
+Bewerking:: Afleiden
+Lengte:: {empty}
+Type:: JSON-object
+Mogelijke waarden:: {empty}
+
+[width="100%",cols="3%,3%,31%,10%,50%",options="header",]
+|===
+3+|Element naam|Type |Mogelijke waarden / corresponderende rubriek in BRP-V
+3+|data |object |<<eVH02,GX.VH.02>> Verhuisd intergemeentelijk
+| 2+|burgerservicenummer |string |<<e0120,01.01.20>> Burgerservicenummer
+| 2+|verblijfplaats |object |
+| | |datumVan |date |<<e1030,08.10.30>> Datum aanvang adres buitenland
+|===
 
 ifdef::backend-pdf[<<<]
 ifdef::backend-html5[''']
